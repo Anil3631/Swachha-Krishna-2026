@@ -1,0 +1,22 @@
+{
+  "name": "Swachha Krishna - SWM 2026",
+  "short_name": "Swachha Krishna",
+  "description": "Swachha Andhra \u2022 Swachha Krishna (Swarna Andhra @ 2047) - SWM 2026 Field & Command App",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#166534",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "swachha-andhra-corporation.jpeg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "swachha-andhra-corporation.jpeg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}

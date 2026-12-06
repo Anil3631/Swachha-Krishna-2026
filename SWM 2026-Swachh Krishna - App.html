@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Swachha Krishna - SWM 2026 | Monthly Identify &amp; Clean App</title>
+  <meta name="theme-color" content="#166534" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --primary: #166534;
+      --accent: #ea580c;
+      --blue: #1d4ed8;
+      --bg: #eef5eb;
+      --border: #cbd5e1;
+      --text: #0f172a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', 'Noto Sans Telugu', Roboto, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; padding: 14px; position: relative; overflow-x: hidden; }
+
+    .full-watermark {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-repeat: repeat; background-size: 150px 150px; opacity: 0.12;
+    }
+
+    .app-shell {
+      width: 100%; max-width: 440px; min-height: 92vh;
+      background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(4px);
+      border-radius: 24px; box-shadow: 0 14px 36px rgba(20, 83, 45, 0.18);
+      border: 2px solid #86efac; overflow: hidden; display: flex; flex-direction: column;
+      position: relative; z-index: 2;
+    }
+
+    .app-top-header {
+      background: linear-gradient(90deg, #15803d 0%, #65a30d 100%);
+      color: #ffffff; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .header-brand-left { display: flex; align-items: center; gap: 10px; }
+    .header-brand-left img { width: 40px; height: 40px; border-radius: 50%; background: #fff; object-fit: cover; border: 2px solid #fef08a; }
+    .header-title { font-size: 15px; font-weight: 900; line-height: 1.2; }
+    .header-sub { font-size: 11.5px; font-weight: 700; color: #fef08a; margin-top: 2px; }
+    .header-btns { display: flex; gap: 6px; }
+    .mini-btn {
+      background: rgba(255, 255, 255, 0.92); color: #14532d; border: none;
+      padding: 5px 10px; border-radius: 14px; font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+    .mini-btn.danger { background: #dc2626; color: #fff; }
+
+    .screen-pad { padding: 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .brand-banner {
+      text-align: center; background: #f0fdf4; border: 1.5px solid #86efac;
+      border-radius: 14px; padding: 12px; margin-bottom: 14px;
+    }
+    .brand-banner .te-line { font-size: 17px; font-weight: 900; color: #166534; }
+    .brand-banner .en-line { font-size: 12px; font-weight: 800; color: #d97706; margin-top: 2px; }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 800; color: #1e293b; margin-bottom: 4px; }
+    .field input, .field select {
+      width: 100%; padding: 9px 12px; border: 1.5px solid #94a3b8; border-radius: 10px;
+      font-size: 13.5px; font-weight: 600; background: #ffffff; color: #0f172a;
+    }
+    .field input:focus, .field select:focus { outline: none; border-color: #166534; }
+
+    .primary-btn {
+      width: 100%; padding: 12px; border: none; border-radius: 26px;
+      background: linear-gradient(90deg, #16a34a 0%, #15803d 100%);
+      color: #fff; font-size: 14.5px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
+    }
+    .cam-btn {
+      width: 100%; padding: 11px; border: none; border-radius: 10px;
+      background: #1d4ed8; color: #fff; font-size: 14px; font-weight: 800; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+
+    .gps-strip {
+      background: #eff6ff; border: 1px solid #93c5fd; border-radius: 12px;
+      padding: 10px 12px; margin-bottom: 12px; font-size: 12px; font-weight: 700; color: #1e3a8a;
+    }
+    .month-badge-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      background: #fef9c3; border: 1px solid #fde047; border-radius: 10px;
+      padding: 8px 12px; margin-bottom: 12px; font-size: 12px; font-weight: 800; color: #854d0e;
+    }
+    .month-badge-bar select {
+      padding: 5px 8px; border-radius: 8px; border: 1px solid #ca8a04;
+      font-size: 12px; font-weight: 800; background: #fff; color: #713f12;
+    }
+
+    .module-card {
+      background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px;
+      padding: 13px; margin-bottom: 10px; display: flex; align-items: center; gap: 12px;
+      cursor: pointer; transition: 0.15s; box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .module-card:hover { border-color: #166534; background: #f0fdf4; }
+    .mod-badge { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+
+    .bins-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: #f8fafc; padding: 10px; border-radius: 10px; border: 1px solid #cbd5e1; margin-bottom: 12px; }
+    .bins-grid label { font-size: 12px; font-weight: 800; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+
+    .photo-box { border: 2px dashed #16a34a; border-radius: 12px; padding: 10px; background: #f0fdf4; text-align: center; margin-bottom: 12px; }
+    .photo-box img { width: 100%; max-height: 185px; object-fit: contain; border-radius: 8px; margin-top: 8px; border: 1px solid #bbf7d0; }
+
+    .log-item {
+      background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 11px; margin-bottom: 10px;
+    }
+    .log-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; }
+    .status-pill { padding: 3px 9px; border-radius: 12px; font-size: 11px; font-weight: 800; }
+    .st-pending { background: #fee2e2; color: #991b1b; }
+    .st-cleared { background: #dcfce7; color: #166534; }
+    .thumbs { display: flex; gap: 8px; margin-top: 8px; }
+    .thumbs img { width: 78px; height: 58px; object-fit: cover; border-radius: 6px; border: 1px solid #94a3b8; cursor: pointer; }
+
+    .bottom-nav { display: flex; border-top: 1.5px solid #cbd5e1; background: #ffffff; position: sticky; bottom: 0; }
+    .bottom-nav button { flex: 1; padding: 10px 4px; border: none; background: none; font-size: 11.5px; font-weight: 800; color: #475569; cursor: pointer; }
+    .bottom-nav button.active { color: #166534; background: #dcfce7; }
+
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: none; align-items: center; justify-content: center; z-index: 100; padding: 14px; }
+    .modal-box { background: #fff; width: 100%; max-width: 420px; border-radius: 16px; padding: 16px; text-align: center; }
+    #camVideo { width: 100%; max-height: 300px; border-radius: 10px; background: #000; object-fit: cover; }
+
+    .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #14532d; color: #fff; padding: 10px 18px; border-radius: 20px; font-size: 12.5px; font-weight: 700; display: none; z-index: 300; }
+  </style>
+</head>
+<body>
+
+  <div class="full-watermark" id="watermarkLayer"></div>
+  <input type="file" id="fallbackCamInput" accept="image/*" capture="environment" style="display:none;" onchange="handleFallbackFile(event)">
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <div class="app-top-header">
+      <div class="header-brand-left">
+        <img src="swachha-andhra-corporation.jpeg" alt="SK">
+        <div>
+          <div class="header-title">Swachha Krishna - SWM 2026</div>
+          <div class="header-sub" id="officerLine">Monthly Identify &amp; Clean App</div>
+        </div>
+      </div>
+      <div class="header-btns" id="authHeaderBtns" style="display:none;">
+        <button class="mini-btn" onclick="goHome()">🏠 Home</button>
+        <button class="mini-btn" onclick="goBack()">⬅️ Back</button>
+        <button class="mini-btn danger" onclick="logout()">Exit</button>
+      </div>
+    </div>
+
+    <!-- 1. UNIFIED LOGIN VIEW -->
+    <div class="screen-pad" id="loginScreen">
+      <div>
+        <div class="brand-banner">
+          <div class="te-line">స్వచ్ఛ ఆంధ్ర • స్వచ్ఛ కృష్ణ</div>
+          <div class="en-line">Swarna Andhra @ 2047 • Monthly Identify &amp; Clean</div>
+        </div>
+
+        <div class="field">
+          <label>* User Id (Same as Webpage)</label>
+          <input type="text" id="inpUserId" placeholder="e.g. SWM_Avanigadda or ULB_MTM or ADM_KRISHNA" />
+        </div>
+
+        <div class="field">
+          <label>* Password</label>
+          <input type="password" id="inpPassword" placeholder="Enter Password" />
+        </div>
+
+        <div class="field">
+          <label>Quick Credential Select</label>
+          <select id="quickCredSelect" onchange="applyQuickCred()"></select>
+        </div>
+
+        <button class="primary-btn" onclick="loginUnifiedUser()">Sign In</button>
+      </div>
+
+      <div style="text-align:center; font-size:11px; color:#475569; font-weight:700; margin-top:14px;">
+        Every Month Identify &amp; Clean • Back Camera • Real-time GPS
+      </div>
+    </div>
+
+    <!-- 2. AUTHENTICATED WORKSPACE -->
+    <div id="fieldWorkspace" style="display:none; flex:1; flex-direction:column;">
+      <!-- Home Screen -->
+      <div class="screen-pad" id="homeScreen" style="justify-content:flex-start;">
+        <!-- Monthly Cycle Bar -->
+        <div class="month-badge-bar">
+          <span>🗓️ Cycle Month:</span>
+          <select id="cycleMonthSelect" onchange="onMonthCycleChange()"></select>
+        </div>
+
+        <div class="gps-strip">
+          <div id="unitGpBanner" style="color:#14532d; font-size:13px; font-weight:900;">Jurisdiction: -</div>
+          <div id="liveGpsText" style="margin-top:3px;">📍 Real-time GPS: Locking...</div>
+        </div>
+
+        <div class="field" style="margin-bottom:10px;">
+          <label>Active ULB / Mandal *</label>
+          <select id="activeUnitSelect" onchange="onUnitChange()"></select>
+        </div>
+
+        <div class="field" id="activeGpField" style="margin-bottom:12px;">
+          <label>Active Gram Panchayat (GP) *</label>
+          <select id="activeGpSelect" onchange="onGpChange()"></select>
+        </div>
+
+        <div class="module-card" onclick="openEntryForm('BWG')">
+          <div class="mod-badge" style="background:#dbeafe; color:#1e40af;">🏢</div>
+          <div>
+            <div style="font-size:14px; font-weight:800;">Monthly Identify BWG &amp; 4-Bin Audit</div>
+            <div style="font-size:11.5px; color:#475569;">BWG Quantity, 4-Way Bins &amp; Back Camera Photo</div>
+          </div>
+        </div>
+
+        <div class="module-card" onclick="openEntryForm('GVP')">
+          <div class="mod-badge" style="background:#fee2e2; color:#991b1b;">🗑️</div>
+          <div>
+            <div style="font-size:14px; font-weight:800;">Monthly Identify Illegal Dumpsite (GVP)</div>
+            <div style="font-size:11.5px; color:#475569;">GVP Quantity &amp; Before-Photo → Monthly Clean</div>
+          </div>
+        </div>
+
+        <div class="module-card" onclick="openEntryForm('LEGACY')">
+          <div class="mod-badge" style="background:#fef3c7; color:#92400e;">⛰️</div>
+          <div>
+            <div style="font-size:14px; font-weight:800;">Monthly Legacy Waste Biomining</div>
+            <div style="font-size:11.5px; color:#475569;">Legacy Waste Quantity &amp; Monthly Progress Photo</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Entry Form Screen -->
+      <div class="screen-pad" id="formScreen" style="display:none; justify-content:flex-start;">
+        <h3 id="formHeading" style="font-size:15px; font-weight:900; color:#14532d; margin-bottom:10px;">New Monthly Entry</h3>
+
+        <div class="field">
+          <label>Identification Month *</label>
+          <select id="formMonthSelect" onchange="syncMonthSelect(this.value)"></select>
+        </div>
+
+        <div class="field" id="formGpField">
+          <label>Gram Panchayat (GP) *</label>
+          <select id="formGpSelect" onchange="syncGpSelection(this.value)"></select>
+        </div>
+
+        <div class="field">
+          <label>Spot / Institution Name *</label>
+          <input type="text" id="inpSpotName" placeholder="e.g. Panchayat Office / Canal Bund" />
+        </div>
+
+        <div class="field">
+          <label id="lblQuantity">BWG Quantity *</label>
+          <input type="text" id="inpQuantity" placeholder="e.g. 150 kg/day" />
+        </div>
+
+        <div id="bwgBinsBox" style="display:none;">
+          <div style="font-size:11.5px; font-weight:800; margin-bottom:4px;">♻️ 4-Way Segregation Bins:</div>
+          <div class="bins-grid">
+            <label style="color:#15803d;"><input type="checkbox" id="bGreen" checked> 🟢 Green (Wet)</label>
+            <label style="color:#1d4ed8;"><input type="checkbox" id="bBlue" checked> 🔵 Blue (Dry)</label>
+            <label style="color:#b91c1c;"><input type="checkbox" id="bRed"> 🔴 Red (Hazard)</label>
+            <label style="color:#0f172a;"><input type="checkbox" id="bBlack"> ⚫ Black (Sanitary)</label>
+          </div>
+        </div>
+
+        <div class="photo-box">
+          <button type="button" class="cam-btn" onclick="openBackCamera('before')">📷 Capture</button>
+          <div id="beforePhotoPreview" style="font-size:11.5px; font-weight:700; color:#166534; margin-top:6px;">
+            Back Camera Photo with GP &amp; GPS Required
+          </div>
+        </div>
+
+        <button type="button" class="primary-btn" id="btnSaveEntry" onclick="saveFieldRecord()">Submit &amp; Sync to Cloud</button>
+      </div>
+
+      <!-- Monthly Identify & Clean List Screen -->
+      <div class="screen-pad" id="recordsScreen" style="display:none; justify-content:flex-start;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+          <h3 id="listTitleHeading" style="font-size:14px; font-weight:900; color:#14532d;">📋 Monthly Identify &amp; Clean</h3>
+          <select id="listMonthFilter" onchange="syncMonthSelect(this.value)" style="padding:4px 8px; border-radius:8px; border:1px solid #94a3b8; font-size:12px; font-weight:800;"></select>
+        </div>
+        <div id="recordsListContainer"></div>
+      </div>
+
+      <!-- Bottom App Bar -->
+      <div class="bottom-nav">
+        <button class="active" id="navHomeBtn" onclick="goHome()">🏠 Home</button>
+        <button id="navFormBtn" onclick="openEntryForm(currentCategory)">➕ Identify</button>
+        <button id="navListBtn" onclick="openRecordsScreen()">🧹 Clean List</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Back Camera Modal -->
+  <div class="modal-bg" id="camModal">
+    <div class="modal-box">
+      <h3 style="color:#166534; font-size:15px; margin-bottom:4px;">📷 Back Camera (Live GPS)</h3>
+      <div id="modalGpsInfo" style="font-size:11px; color:#1d4ed8; font-weight:700; margin-bottom:8px;">Locking GPS...</div>
+      <video id="camVideo" autoplay playsinline></video>
+      <div style="display:flex; gap:10px; margin-top:12px;">
+        <button type="button" class="mini-btn" style="flex:1; padding:9px; background:#e2e8f0;" onclick="closeBackCamera()">Cancel</button>
+        <button type="button" class="primary-btn" style="flex:1.5; padding:9px;" onclick="snapPhoto()">📷 Capture</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo Zoom Modal -->
+  <div class="modal-bg" id="zoomModal" onclick="this.style.display='none'">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <img id="zoomImg" src="" style="width:100%; border-radius:10px;" />
+      <button type="button" class="primary-btn" style="margin-top:12px; padding:8px;" onclick="document.getElementById('zoomModal').style.display='none'">Close</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    // ================= 1. TRANSPARENT TILED WATERMARK =================
+    (function makeWatermark() {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => {
+        const c = document.createElement("canvas");
+        c.width = img.width; c.height = img.height;
+        const ctx = c.getContext("2d");
+        ctx.drawImage(img, 0, 0);
+        const d = ctx.getImageData(0, 0, c.width, c.height);
+        const px = d.data;
+        const cx = c.width / 2, cy = c.height / 2, maxR = Math.min(cx, cy) * 0.94;
+        for (let y = 0; y < c.height; y++) {
+          for (let x = 0; x < c.width; x++) {
+            const i = (y * c.width + x) * 4;
+            if (Math.hypot(x - cx, y - cy) > maxR || (px[i] < 45 && px[i+1] < 45 && px[i+2] < 45)) px[i+3] = 0;
+          }
+        }
+        ctx.putImageData(d, 0, 0);
+        const tile = document.createElement("canvas");
+        tile.width = 210; tile.height = 210;
+        const tctx = tile.getContext("2d");
+        tctx.translate(105, 105);
+        tctx.rotate(-14 * Math.PI / 180);
+        tctx.drawImage(c, -75, -75, 150, 150);
+        document.getElementById("watermarkLayer").style.backgroundImage = `url('${tile.toDataURL("image/png")}')`;
+      };
+      img.src = "swachha-andhra-corporation.jpeg";
+    })();
+
+    // ================= 2. SUPABASE CONNECTION =================
+    const SUPABASE_URL = 'https://mvnrbyyyppjibhgvjyud.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im12bnJieXl5cHBqaWJoZ3ZqeXVkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NDAyNDcsImV4cCI6MjExMjExNjI0N30.01PYw_YtRGNpci5l7ANmd8qIQXYF9Z5sL6uW0ENqs3w';
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    // ================= 3. 25 MANDALS, GPs & UNIFIED CREDENTIALS =================
+    const MANDAL_GPS = {
+      "Machilipatnam (Rural)": ["Arisepalli", "Bhogireddipalli", "Borrapothupalem", "Buddalapalem", "Chilakalapudi (R)", "Gokavaram", "Gopavanipalem", "Hussainpalem", "Kakarlamudi", "Kanuru", "Kona", "Manginapudi", "Pedapatnam", "Polatitippa", "Pothepalli", "Rudravaram", "Tallapalem", "Tavisipudi"],
+      "Guduru": ["Guduru", "Akulamannadu", "Chittiguduru", "Gandram", "Gundupalem", "Idpugallu", "Kanchakoduru", "Kappaladoddi", "Kokkiligadda", "Lellagaruvu", "Maddipatla", "Mallavolu", "Mukkolu", "Narikelapalem", "Pinagudurulanka", "Polavaram", "Ramachandrapuram", "Rayavaram", "Tarakaturu"],
+      "Pedana (Rural)": ["Balliparru", "Chevendra", "Chodavaram", "Devarapalli", "Dirisavalli", "Gopavaram", "Guraza", "Jinjeru", "Kakarlamudi", "Kamini", "Kongamcherla", "Koppaka", "Kuduru", "Lankalakalavagunta", "Madaka", "Mutchili", "Nandamuru", "Nelakurru", "Penugonda", "Singarayapalem", "Urivi"],
+      "Bantumilli": ["Bantumilli", "Amudalapalli", "Arthavaram", "Barripadu", "Chinnapandraka", "Chorampudi", "Kanchadam", "Korlapadu", "Maddetipalli", "Manimeswaram", "Mulaparru", "Munjuluru", "Nali", "Pedapandraka", "Pendurru", "Ramavarappadu", "Satuluru", "Tummidi"],
+      "Kruthivennu": ["Kruthivennu", "Chandrala", "Chinnagollapalem", "Endapalli", "Garisepudi", "Inturu", "Komallapudi", "Lakshmipuram", "Matlam", "Munipeda", "Neelipudi", "Nidamarru", "Padatadika", "Seethanapalli", "Tadinada"],
+      "Avanigadda": ["Avanigadda", "Aswaraopalem", "Chiruvolulanka", "Edlanka", "Modumudi", "Puligadda", "Vekanuru"],
+      "Koduru": ["Koduru", "Hamsaladeevi", "Lingareddypalem", "Mandapakala", "Pittallanka", "Ramakrishnapuram", "Salempalam", "Ullipalem", "Vissannapeta (K)"],
+      "Mopidevi": ["Mopidevi", "Annavaram", "Ayodhya", "Bobbarlanka", "Chiruvolu", "Kaptanpalem", "Kokkiliragadda", "Mellamarru", "Merakanapalli", "Mopidevilanka", "Nagayatippa", "North Chiruvolelanka", "Pedakallepalli", "Pedaprolu", "Tekupalli", "Venkatapuram"],
+      "Challapalli": ["Challapalli", "Chidipudi", "Lakshmipuram", "Majeru", "Mangalapuram", "Nadakuduru", "Nimmagadda", "Pagolu", "Puritigadda", "Vakkalagadda", "Velivolu", "Yarlagadda"],
+      "Ghantasala": ["Ghantasala", "Birudugadda", "Bollapadu", "Chilakalapudi (G)", "Chitturpu", "Daliparru", "Devarakota", "Elikalakuduru", "Endakuduru", "Kothapalli", "Lankapalli", "Mallampalli", "Pushadam", "Srikakulam", "Teluguraopalem", "Vemulapalli"],
+      "Nagayalanka": ["Nagayalanka", "Bhavadevarapalli", "Chodavaram (N)", "Edurumondi", "Etimoga", "Ganapeswaram", "Gullalamoda", "Kammanamolu", "Nangegadda", "Parachivara", "Sorlagondi", "T.Kothapalem", "Talagadadivi"],
+      "Gudivada (Rural)": ["Bethavolu", "Billapadu", "Bommuluru", "Chilakamudi", "Chinna Yerukapadu", "Chowtapalli", "Dondapadu", "Gangadharapuram", "Guntakoduru", "Kalvapudi", "Lingavaram", "Malleswaram", "Mandapadu", "Merakagudem", "Moturu", "Pedayerukapadu", "Ramachandrapuram", "Ramanapudi", "Saidepudi", "Seridintakurru", "Serivelpuru", "Siddhantam", "Tatineni", "Valivarthipadu"],
+      "Nandivada": ["Nandivada", "Anamanapudi", "Aripirala", "Chinalingala", "Dandiganapudi", "Gandepudi", "Ilaparru", "Janardhanapuram", "Kudapa", "Nuthulapadu", "Oddulameraka", "Pedalingala", "Pedavirivada", "Polukonda", "Puttagunta", "Ramapuram", "Rudrapaka", "Sankarshanapuram", "Tamirisa", "Tummalapalli", "Vennanapudi"],
+      "Gudlavalleru": ["Gudlavalleru", "Angaluru", "Chandrala", "Chinnagonnuru", "Chitram", "Dokiparru", "Gadepudi", "Kavutaram", "Kowthavaram", "Kurada", "Mamidikolla", "Penjendra", "Pesaramilli", "Puritipadu", "Seridaggumilli", "Ulavapudi", "Vemavaram", "Vinnakota"],
+      "Pamarru": ["Pamarru", "Addada", "Ainampudi", "Balliparru", "Elakurru", "Jujjavaram", "Kanumuru", "Kapavaram", "Komaravolu", "Kondiparru", "Kurumaddali", "Mallavaram", "Nibhanupudi", "Nimmakuru", "Pasumarru", "Pedamaddali", "Polavaram (P)", "Prakarla", "Raparla", "Rimmanapudi", "Undrapudi", "Uruturu", "Zami Golivepalli"],
+      "Pedaparupudi": ["Pedaparupudi", "Appikatla", "Bhushanagulla", "Chinaparupudi", "Dosapadu", "Edulagudem", "Gampalagudem (P)", "Gurivindagunta", "Kornipadu", "Moparru", "Pamulapadu", "Ravulapadu", "Somalavaram", "Vanapamula", "Ventrapragada", "Vinjarampadu"],
+      "Vuyyuru (Rural)": ["Akunuru", "Bollapadu", "Chagantipadu", "China Ogirala", "Davuluru", "Gannavaram (V)", "Jabarlapudi", "Kadavakollu", "Kalavapamula", "Katuru", "Mantada", "Mudunuru", "Peda Ogirala", "Saipuram", "Veeravalli Mokhasa"],
+      "Pamidimukkala": ["Pamidimukkala", "Ainampudi", "Ameenapuram", "Chennuru", "Choragudi", "Fathepuram", "Gopuvanipalem", "Gurazada", "Hanumanthapuram", "Inampudi", "Kapileswarapuram", "Krishnapuram", "Kuderu", "Lankapalli", "Mamidikolla", "Manthena", "Meduru", "Mullapudi", "Penamakuru", "Tadanki", "Veeranki Lock"],
+      "Kankipadu": ["Kankipadu", "Chalivendrapalem", "Davuluru", "Edupugallu", "Godavarru", "Jagannadhapuram", "Kolavennu", "Konathanapadu", "Kunderu", "Madduru", "Manikonda", "Manthena", "Neppalli", "Prodduturu", "Punadipadu", "Tenneru", "Uppuluru", "Velpuru"],
+      "Penamaluru": ["Penamaluru", "Chodavaram", "Ganguru", "Gosala", "Kanuru", "Poranki", "Tadigadapa", "Vanukuru", "Yanamalakuduru"],
+      "Thotlavalluru": ["Thotlavalluru", "Boddapadu", "Chagantipadu", "Chinnapulipaka", "Devarapalli", "Garikaparru", "Gollapalli", "Iluru", "Kummamuru", "Mulakalapalli", "North Valluru", "Penamakuru", "Royyuru", "South Valluru", "Yakamura"],
+      "Unguturu": ["Unguturu", "Amudalapalli", "Atukuru", "Bokinala", "Chagantipadu", "Chikkavaram", "Elukapadu", "Garikaparru", "Indupalli", "Koyyagurapadu", "Lankapalli Agraharam", "Madhirapadu", "Manikonda", "Mukkapadu", "Nandamuru", "Ondrampadu", "Pedavutapalli", "Ponukumadu", "Pottipadu", "Tarigoppula", "Telaprolu", "Veldipadu", "Vempadu"],
+      "Bapulapadu": ["Bapulapadu", "Ampapuram", "Arugolanu", "Bandarugudem", "Billanapalli", "Bommuluru", "Chirivada", "Dantaguntla", "Kakulapadu", "Kanumolu", "Koderu", "Koyyuru", "Kuripirala", "Maddirala", "Mallavalli", "Ogiralapadu", "Ramannagudem", "Rangannagudem", "Remalle", "Serinarasannapalem", "Singannagudem", "Sobhanadripuram", "Tippanagunta", "Veeravalli", "Veleru"],
+      "Gannavaram": ["Gannavaram", "Ajjampudi", "Allapuram", "Bahubalendrunigudem", "Balliparru", "Buddavaram", "Buthumillipadu", "Chikkavaram", "Chinnoutapalli", "Gopavarapugudem", "Jakkulanekkalam", "Kesarapalli", "Malkapuram", "Metlapalli", "Mustabada", "Purushothapatnam", "Ramachandrapuram", "Savarigudem", "Surampalli", "Tempalli", "Veerapanenigudem", "Venkatanarasimhapuram"],
+      "Movva": ["Movva", "Avurupudi", "Ayyanki", "Bhatlapenumarru", "Chinamuttevi", "Gudapadu", "Kaza", "Kosuru", "Kuchipudi", "Movvapalem", "Nidumolu", "Palankipadu", "Pedamuttevi", "Pedapudi", "Vemulapalli", "Yaddanapudi"]
+    };
+
+    const ULB_UNITS = [
+      { id: "ULB_MTM", pass: "Mtm@2026", unit: "Machilipatnam (M.Corp)" },
+      { id: "ULB_GDV", pass: "Gdv@2026", unit: "Gudivada (Municipality)" },
+      { id: "ULB_TDG", pass: "Tdg@2026", unit: "YSR Tadigadapa (Municipality)" },
+      { id: "ULB_VUY", pass: "Vuy@2026", unit: "Vuyyuru (Nagar Panchayat)" },
+      { id: "ULB_PDN", pass: "Pdn@2026", unit: "Pedana (Municipality)" }
+    ];
+
+    const MANDAL_UNITS = Object.keys(MANDAL_GPS).map(unit => {
+      const base = unit.replace(" (Rural)", "").trim();
+      return { id: "SWM_" + base, pass: base + "@2026", unit };
+    });
+
+    const ALL_CREDENTIALS = [
+      { id: "ADM_KRISHNA", pass: "Krishna@2026", role: "ADMIN", unit: "ALL" },
+      ...ULB_UNITS.map(u => ({ ...u, role: "ULB" })),
+      ...MANDAL_UNITS.map(m => ({ ...m, role: "MANDAL" }))
+    ];
+
+    function getCurrentMonthStr() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+    }
+
+    function buildMonthOptions() {
+      const months = ["2026-10", "2026-11", "2026-12", "2027-01", "2027-02", "2027-03"];
+      const cur = getCurrentMonthStr();
+      if (!months.includes(cur)) months.push(cur);
+      return months.sort();
+    }
+
+    let currentUser = null;
+    let activeMonth = getCurrentMonthStr();
+    let activeUnit = "";
+    let activeGp = "";
+    let currentCategory = "BWG";
+    let screenStack = ["homeScreen"];
+    let gpsData = { lat: "", lng: "", acc: "" };
+    let camStage = "before";
+    let camStream = null;
+    let capturedBefore = null;
+    let clearingId = null;
+    let recordsCache = [];
+
+    (function initDropdowns() {
+      const credSel = document.getElementById("quickCredSelect");
+      credSel.innerHTML = `<option value="">-- Select Webpage Credential --</option>`;
+      ALL_CREDENTIALS.forEach((c, i) => {
+        credSel.innerHTML += `<option value="${i}">${c.id} | Pass: ${c.pass}</option>`;
+      });
+
+      const mOpts = buildMonthOptions().map(m => `<option value="${m}">${m}</option>`).join("");
+      ["cycleMonthSelect", "formMonthSelect", "listMonthFilter"].forEach(id => {
+        const el = document.getElementById(id);
+        el.innerHTML = mOpts;
+        el.value = activeMonth;
+      });
+    })();
+
+    function applyQuickCred() {
+      const idx = document.getElementById("quickCredSelect").value;
+      if (idx === "") return;
+      document.getElementById("inpUserId").value = ALL_CREDENTIALS[idx].id;
+      document.getElementById("inpPassword").value = ALL_CREDENTIALS[idx].pass;
+    }
+
+    function syncMonthSelect(mVal) {
+      activeMonth = mVal;
+      ["cycleMonthSelect", "formMonthSelect", "listMonthFilter"].forEach(id => {
+        document.getElementById(id).value = activeMonth;
+      });
+      if (currentUser) loadCloudRecords();
+    }
+
+    function onMonthCycleChange() {
+      syncMonthSelect(document.getElementById("cycleMonthSelect").value);
+      showToast(`🗓️ Monthly Cycle switched to ${activeMonth}`);
+    }
+
+    function loginUnifiedUser() {
+      const uid = document.getElementById("inpUserId").value.trim().toLowerCase();
+      const pwd = document.getElementById("inpPassword").value.trim();
+      const found = ALL_CREDENTIALS.find(c => c.id.toLowerCase() === uid && c.pass === pwd);
+      if (!found) {
+        alert("❌ Invalid User ID or Password! Use same Webpage credentials.");
+        return;
+      }
+
+      currentUser = found;
+      document.getElementById("loginScreen").style.display = "none";
+      document.getElementById("fieldWorkspace").style.display = "flex";
+      document.getElementById("authHeaderBtns").style.display = "flex";
+      document.getElementById("officerLine").innerText = `Officer : ${found.id}`;
+
+      const uSel = document.getElementById("activeUnitSelect");
+      if (found.role === "ADMIN") {
+        const allUnits = [...MANDAL_UNITS.map(x => x.unit), ...ULB_UNITS.map(x => x.unit)];
+        uSel.disabled = false;
+        uSel.innerHTML = allUnits.map(u => `<option value="${u}">${u}</option>`).join("");
+        activeUnit = allUnits[0];
+      } else {
+        uSel.disabled = true;
+        uSel.innerHTML = `<option value="${found.unit}">${found.unit}</option>`;
+        activeUnit = found.unit;
+      }
+
+      setupGpDropdownsForUnit();
+      updateBanner();
+      startGPS();
+      loadCloudRecords();
+    }
+
+    function logout() {
+      currentUser = null;
+      document.getElementById("fieldWorkspace").style.display = "none";
+      document.getElementById("authHeaderBtns").style.display = "none";
+      document.getElementById("loginScreen").style.display = "flex";
+      document.getElementById("officerLine").innerText = "Monthly Identify & Clean App";
+    }
+
+    function onUnitChange() {
+      activeUnit = document.getElementById("activeUnitSelect").value;
+      setupGpDropdownsForUnit();
+      updateBanner();
+      loadCloudRecords();
+    }
+
+    function setupGpDropdownsForUnit() {
+      const isMandal = Object.prototype.hasOwnProperty.call(MANDAL_GPS, activeUnit);
+      document.getElementById("activeGpField").style.display = isMandal ? "block" : "none";
+      document.getElementById("formGpField").style.display = isMandal ? "block" : "none";
+
+      if (isMandal) {
+        const gps = MANDAL_GPS[activeUnit];
+        activeGp = gps[0];
+        ["activeGpSelect", "formGpSelect"].forEach(id => {
+          document.getElementById(id).innerHTML = gps.map(g => `<option value="${g}">${g} GP</option>`).join("");
+        });
+      } else {
+        activeGp = "";
+      }
+    }
+
+    function onGpChange() {
+      activeGp = document.getElementById("activeGpSelect").value;
+      document.getElementById("formGpSelect").value = activeGp;
+      updateBanner();
+      loadCloudRecords();
+    }
+
+    function syncGpSelection(gpVal) {
+      activeGp = gpVal;
+      document.getElementById("activeGpSelect").value = gpVal;
+      updateBanner();
+    }
+
+    function updateBanner() {
+      const loc = activeGp ? `Mandal: ${activeUnit} | GP: ${activeGp}` : `Jurisdiction: ${activeUnit}`;
+      document.getElementById("unitGpBanner").innerText = `${loc} (${activeMonth})`;
+    }
+
+    function showScreen(id, push = true) {
+      ["homeScreen", "formScreen", "recordsScreen"].forEach(s => {
+        document.getElementById(s).style.display = (s === id) ? "flex" : "none";
+      });
+      document.getElementById("navHomeBtn").classList.toggle("active", id === "homeScreen");
+      document.getElementById("navFormBtn").classList.toggle("active", id === "formScreen");
+      document.getElementById("navListBtn").classList.toggle("active", id === "recordsScreen");
+      if (push && screenStack[screenStack.length - 1] !== id) screenStack.push(id);
+    }
+
+    function goHome() { showScreen("homeScreen", true); }
+
+    function goBack() {
+      if (screenStack.length > 1) {
+        screenStack.pop();
+        showScreen(screenStack[screenStack.length - 1], false);
+      } else {
+        showScreen("homeScreen", false);
+      }
+    }
+
+    function openEntryForm(cat) {
+      currentCategory = cat;
+      capturedBefore = null;
+      document.getElementById("formMonthSelect").value = activeMonth;
+      document.getElementById("inpSpotName").value = "";
+      document.getElementById("inpQuantity").value = "";
+      document.getElementById("beforePhotoPreview").innerText = "Back Camera Photo with GP & GPS Required";
+      document.getElementById("bwgBinsBox").style.display = (cat === "BWG") ? "block" : "none";
+
+      if (cat === "BWG") {
+        document.getElementById("formHeading").innerText = `🏢 Identify BWG (${activeMonth})`;
+        document.getElementById("lblQuantity").innerText = "BWG Quantity *";
+        document.getElementById("inpQuantity").placeholder = "e.g. 150 kg/day";
+      } else if (cat === "GVP") {
+        document.getElementById("formHeading").innerText = `🗑️ Identify GVP (${activeMonth})`;
+        document.getElementById("lblQuantity").innerText = "GVP Quantity (Tons) *";
+        document.getElementById("inpQuantity").placeholder = "e.g. 2.5 Tons";
+      } else {
+        document.getElementById("formHeading").innerText = `⛰️ Legacy Waste (${activeMonth})`;
+        document.getElementById("lblQuantity").innerText = "Legacy Waste Quantity (MT) *";
+        document.getElementById("inpQuantity").placeholder = "e.g. 1200 MT";
+      }
+      showScreen("formScreen", true);
+    }
+
+    function openRecordsScreen() {
+      loadCloudRecords();
+      showScreen("recordsScreen", true);
+    }
+
+    function startGPS() {
+      if (!navigator.geolocation) return;
+      navigator.geolocation.watchPosition(
+        pos => {
+          gpsData.lat = pos.coords.latitude.toFixed(6);
+          gpsData.lng = pos.coords.longitude.toFixed(6);
+          gpsData.acc = Math.round(pos.coords.accuracy);
+          const locTag = activeGp ? `${activeGp} GP` : activeUnit;
+          const msg = `📍 Real-time GPS (${locTag}): ${gpsData.lat}° N, ${gpsData.lng}° E (±${gpsData.acc}m)`;
+          document.getElementById("liveGpsText").innerText = msg;
+          document.getElementById("modalGpsInfo").innerText = msg;
+        },
+        () => {
+          document.getElementById("liveGpsText").innerText = "⚠️ Enable GPS Location Permission";
+        },
+        { enableHighAccuracy: true, maximumAge: 0, timeout: 10000 }
+      );
+    }
+
+    async function openBackCamera(stage) {
+      camStage = stage;
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        document.getElementById("fallbackCamInput").click();
+        return;
+      }
+      try {
+        camStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { exact: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } },
+          audio: false
+        });
+      } catch (e) {
+        try {
+          camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
+        } catch (e2) {
+          document.getElementById("fallbackCamInput").click();
+          return;
+        }
+      }
+      document.getElementById("camVideo").srcObject = camStream;
+      document.getElementById("camModal").style.display = "flex";
+    }
+
+    function closeBackCamera() {
+      if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; }
+      document.getElementById("camModal").style.display = "none";
+    }
+
+    function snapPhoto() {
+      const vid = document.getElementById("camVideo");
+      if (!vid.videoWidth) return;
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          p => { gpsData.lat = p.coords.latitude.toFixed(6); gpsData.lng = p.coords.longitude.toFixed(6); stampAndHandle(vid); },
+          () => stampAndHandle(vid),
+          { enableHighAccuracy: true, timeout: 3000 }
+        );
+      } else {
+        stampAndHandle(vid);
+      }
+    }
+
+    function handleFallbackFile(ev) {
+      const f = ev.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = e => {
+        const img = new Image();
+        img.onload = () => stampAndHandle(img);
+        img.src = e.target.result;
+      };
+      r.readAsDataURL(f);
+    }
+
+    async function stampAndHandle(src) {
+      const w = src.videoWidth || src.width;
+      const h = src.videoHeight || src.height;
+      const c = document.createElement("canvas");
+      const sc = Math.min(1, 720 / w);
+      c.width = w * sc; c.height = h * sc;
+      const ctx = c.getContext("2d");
+      ctx.drawImage(src, 0, 0, c.width, c.height);
+
+      const barH = 78;
+      ctx.fillStyle = "rgba(0,0,0,0.82)";
+      ctx.fillRect(0, c.height - barH, c.width, barH);
+
+      const rec = camStage === "after" ? recordsCache.find(x => x.id === clearingId) : null;
+      const unitName = rec ? rec.unit_name : activeUnit;
+      const gpName = rec ? (rec.gp_name || "") : activeGp;
+      const locLine = gpName ? `Mandal: ${unitName} | GP: ${gpName} | ${activeMonth}` : `ULB: ${unitName} | ${activeMonth}`;
+      const lat = gpsData.lat || "16.187500";
+      const lng = gpsData.lng || "81.138900";
+
+      ctx.fillStyle = camStage === "before" ? "#f87171" : "#4ade80";
+      ctx.font = "bold 12px sans-serif";
+      ctx.fillText(`స్వచ్ఛ ఆంధ్ర • స్వచ్ఛ కృష్ణ | ${camStage.toUpperCase()}`, 10, c.height - 56);
+
+      ctx.fillStyle = "#fde047";
+      ctx.font = "bold 11.5px sans-serif";
+      ctx.fillText(locLine, 10, c.height - 38);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "11px monospace";
+      ctx.fillText(`GPS: ${lat}° N, ${lng}° E`, 10, c.height - 21);
+      ctx.fillText(`Officer : ${currentUser.id} | ${new Date().toLocaleString("en-IN")}`, 10, c.height - 6);
+
+      const outUrl = c.toDataURL("image/jpeg", 0.68);
+      closeBackCamera();
+
+      if (camStage === "before") {
+        capturedBefore = outUrl;
+        document.getElementById("beforePhotoPreview").innerHTML = `<div>✅ Captured (${lat}, ${lng})</div><img src="${outUrl}" />`;
+        showToast("📸 Before-Photo Stamped with GP & GPS!");
+      } else if (camStage === "after" && clearingId) {
+        showToast("⏳ Syncing Monthly Clean After-Photo...");
+        const { error } = await db
+          .from("swm_records")
+          .update({ status: "Cleared", after_photo: outUrl, cleared_at: new Date().toISOString() })
+          .eq("id", clearingId);
+        if (error) alert("Error: " + error.message);
+        else {
+          showToast(`✅ Cleaned & Synced for ${activeMonth}!`);
+          loadCloudRecords();
+        }
+        clearingId = null;
+      }
+    }
+
+    async function saveFieldRecord() {
+      const spot = document.getElementById("inpSpotName").value.trim();
+      let qty = document.getElementById("inpQuantity").value.trim();
+      if (!spot || !qty || !capturedBefore) {
+        alert("⚠️ దయచేసి పేరు, Quantity మరియు Back Camera Photo పూర్తి చేయండి!");
+        return;
+      }
+      if (currentCategory === "BWG") {
+        const bins = [];
+        if (document.getElementById("bGreen").checked) bins.push("Green");
+        if (document.getElementById("bBlue").checked) bins.push("Blue");
+        if (document.getElementById("bRed").checked) bins.push("Red");
+        if (document.getElementById("bBlack").checked) bins.push("Black");
+        qty += ` | Bins: ${bins.join("/") || "None"}`;
+      }
+
+      const btn = document.getElementById("btnSaveEntry");
+      btn.disabled = true; btn.innerText = "Saving...";
+
+      const sectorVal = Object.prototype.hasOwnProperty.call(MANDAL_GPS, activeUnit) ? "RURAL" : "ULB";
+      const monthlyTaggedDetails = `[${activeMonth}] ${qty}`;
+
+      const { error } = await db.from("swm_records").insert([{
+        module_type: currentCategory,
+        sector: sectorVal,
+        unit_name: activeUnit,
+        gp_name: activeGp,
+        title: spot,
+        details: monthlyTaggedDetails,
+        status: "Pending",
+        before_photo: capturedBefore,
+        latitude: gpsData.lat || "16.187500",
+        longitude: gpsData.lng || "81.138900",
+        reported_by: currentUser.id
+      }]);
+
+      btn.disabled = false; btn.innerText = "Submit & Sync to Cloud";
+      if (error) {
+        alert("Cloud Error: " + error.message);
+      } else {
+        showToast(`✅ Saved for Month ${activeMonth}!`);
+        openRecordsScreen();
+      }
+    }
+
+    async function loadCloudRecords() {
+      if (!currentUser) return;
+      let query = db.from("swm_records").select("*").eq("unit_name", activeUnit);
+      if (activeGp) query = query.eq("gp_name", activeGp);
+      const { data, error } = await query.order("created_at", { ascending: false });
+
+      if (error) return;
+      const allUnitRows = data || [];
+      // Show records tagged with activeMonth OR still Pending from previous months to clean
+      recordsCache = allUnitRows.filter(r => {
+        const tag = `[${activeMonth}]`;
+        return (r.details && r.details.includes(tag)) || r.status !== "Cleared";
+      });
+
+      document.getElementById("listTitleHeading").innerText = `📋 ${activeMonth} Identify & Clean`;
+      const box = document.getElementById("recordsListContainer");
+      if (recordsCache.length === 0) {
+        box.innerHTML = `<div style="text-align:center; padding:24px; color:#64748b; font-size:13px;">No records for <strong>${activeMonth}</strong> in <strong>${activeGp || activeUnit}</strong>.</div>`;
+        return;
+      }
+
+      box.innerHTML = recordsCache.map(r => `
+        <div class="log-item">
+          <div class="log-top">
+            <strong>${r.module_type} • ${r.title}</strong>
+            <span class="status-pill ${r.status === 'Cleared' ? 'st-cleared' : 'st-pending'}">${r.status}</span>
+          </div>
+          <div style="font-size:12px; color:#334155;">${r.details || '-'}</div>
+          <div style="font-size:11px; color:#1d4ed8; margin-top:2px;">GPS: ${r.latitude || '-'}, ${r.longitude || '-'}</div>
+          <div class="thumbs">
+            ${r.before_photo ? `<img src="${r.before_photo}" onclick="zoomPhoto('${r.before_photo}')" title="Before">` : ''}
+            ${r.after_photo ? `<img src="${r.after_photo}" onclick="zoomPhoto('${r.after_photo}')" title="After">` : ''}
+          </div>
+          ${r.status !== 'Cleared' ? `<button class="cam-btn" style="margin-top:8px; padding:7px; font-size:12px;" onclick="startAfterCam('${r.id}')">🧹 Capture After-Photo (Clean)</button>` : ''}
+        </div>
+      `).join("");
+    }
+
+    function startAfterCam(id) {
+      clearingId = id;
+      openBackCamera("after");
+    }
+
+    function zoomPhoto(src) {
+      document.getElementById("zoomImg").src = src;
+      document.getElementById("zoomModal").style.display = "flex";
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toastBox");
+      t.innerText = msg;
+      t.style.display = "block";
+      setTimeout(() => { t.style.display = "none"; }, 2800);
+    }
+  </script>
+</body>
+</html>
