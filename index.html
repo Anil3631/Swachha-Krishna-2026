@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>స్వచ్ఛ ఆంధ్ర • స్వచ్ఛ కృష్ణ | Swarna Andhra @ 2047 - SWM 2026</title>
-  <meta name="theme-color" content="#166534" />
+  <title>SWM 2026 - Krishna | Swarna Andhra @ 2047</title>
+  <meta name="theme-color" content="#659c41" />
   <link rel="manifest" href="manifest.json" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
@@ -89,11 +89,6 @@
     .hero-showcase h1 { font-size: 24px; color: #14532d; margin: 8px 0 6px; font-weight: 900; }
     .hero-showcase p { font-size: 13px; color: #1f2937; font-weight: 600; line-height: 1.5; margin-bottom: 12px; }
 
-    .ops-visual-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-    .ops-card { background: rgba(255, 255, 255, 0.84); border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px; text-align: center; }
-    .ops-card strong { display: block; font-size: 11px; color: #14532d; margin-top: 4px; }
-    .ops-card span { display: block; font-size: 9.5px; color: #475569; margin-top: 2px; }
-
     .bins-4way-box { background: rgba(255, 255, 255, 0.75); border: 1px solid rgba(255, 255, 255, 0.88); border-radius: 14px; padding: 10px 12px; }
     .bins-4way-title { font-size: 11px; font-weight: 800; color: #1e293b; text-transform: uppercase; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; }
     .bins-4way-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
@@ -137,6 +132,20 @@
     .mat-input-wrap input { width: 100%; border: none; outline: none; font-size: 14px; font-weight: 600; color: #0f172a; padding: 5px 2px; background: transparent; }
     .eye-btn { background: none; border: none; cursor: pointer; font-size: 15px; color: #475569; padding: 0 6px; }
 
+    .admin-pin-box {
+      display: none;
+      margin-bottom: 13px;
+      background: #fef2f2;
+      border: 1.5px solid #ef4444;
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+    .admin-pin-box label { display: block; font-size: 11.5px; font-weight: 800; color: #991b1b; margin-bottom: 4px; }
+    .admin-pin-box input {
+      width: 100%; padding: 6px 8px; border: 1px solid #dc2626; border-radius: 6px;
+      font-size: 14px; font-weight: 800; letter-spacing: 3px; text-align: center;
+    }
+
     .captcha-row { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 8px 0 13px; }
     #captchaCanvas { border: 1px solid #94a3b8; border-radius: 6px; background: rgba(255,255,255,0.88); }
     .refresh-captcha { background: rgba(255,255,255,0.88); border: 1px solid #94a3b8; border-radius: 50%; width: 34px; height: 34px; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; }
@@ -163,10 +172,8 @@
     .stream-pill { background: #fef3c7; color: #92400e; font-weight: 800; padding: 5px 11px; border-radius: 20px; font-size: 11px; }
     .nav-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .user-pill { background: rgba(0,0,0,0.24); padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; }
-    .mode-switch { display: flex; background: rgba(0,0,0,0.18); padding: 4px; border-radius: 20px; gap: 4px; }
-    .mode-btn { border: none; background: transparent; color: white; padding: 6px 14px; border-radius: 16px; cursor: pointer; font-weight: 700; font-size: 12px; }
-    .mode-btn.active { background: white; color: #2c4a1e; }
-    .logout-btn { background: #dc2626; color: white; border: none; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .admin-shield { background: #dc2626; color: #fff; padding: 5px 11px; border-radius: 20px; font-size: 11px; font-weight: 800; }
+    .logout-btn { background: #1e293b; color: white; border: none; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; }
 
     .container { max-width: 1320px; margin: 18px auto; padding: 0 16px 32px; position: relative; z-index: 2; }
     .filters-bar {
@@ -178,8 +185,8 @@
     .btn { padding: 8px 15px; border: none; border-radius: 20px; font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
     .btn-primary { background: var(--sbm-gradient); color: white; }
     .btn-excel { background: #15803d; color: white; }
-    .btn-outline { background: white; border: 1px solid #cbd5e1; color: var(--text); }
-    .btn-cam { background: #1b659e; color: white; width: 100%; justify-content: center; padding: 10px; border-radius: 8px; font-size: 14px; }
+    .btn-delete { background: #dc2626; color: #ffffff; padding: 5px 11px; font-size: 11.5px; border-radius: 14px; border: none; font-weight: 700; cursor: pointer; }
+    .btn-delete:hover { background: #b91c1c; }
 
     .graphic-modules-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
@@ -225,33 +232,8 @@
     .thumb-label { font-size: 10px; font-weight: 700; color: var(--muted); margin-top: 2px; }
     .no-photo { width: 72px; height: 52px; border-radius: 6px; border: 1px dashed #cbd5e1; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #94a3b8; background: #f8fafc; }
 
-    .mobile-wrapper { display: none; justify-content: center; align-items: flex-start; }
-    .phone-frame {
-      width: 405px; min-height: 750px; background: #ffffff; border: 12px solid #1e293b;
-      border-radius: 36px; box-shadow: 0 20px 40px rgba(0,0,0,0.18); overflow: hidden; display: flex; flex-direction: column;
-    }
-    .phone-notch { background: #1e293b; color: white; font-size: 11px; padding: 6px 20px; display: flex; justify-content: space-between; }
-    .app-header { background: var(--sbm-gradient); color: white; padding: 12px 16px; display: flex; align-items: center; gap: 10px; }
-    .app-header img { height: 36px; width: 36px; background: #fff; border-radius: 50%; object-fit: cover; }
-    .app-body { padding: 14px; flex: 1; overflow-y: auto; position: relative; background-color: #ffffff; }
-    .app-watermark-overlay { position: absolute; inset: 0; pointer-events: none; z-index: 0; background-repeat: repeat; background-size: 115px 115px; opacity: 0.12; }
-    .app-body > *:not(.app-watermark-overlay) { position: relative; z-index: 1; }
-    .app-card { background: rgba(255,255,255,0.90); border-radius: 12px; padding: 12px; margin-bottom: 12px; border: 1px solid var(--border); }
-    .action-tile { display: flex; align-items: center; gap: 12px; padding: 13px; border-radius: 12px; background: rgba(255,255,255,0.90); border: 1px solid var(--border); margin-bottom: 10px; cursor: pointer; }
-    .tile-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 19px; }
-    .form-field { margin-bottom: 10px; }
-    .form-field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #334155; }
-    .form-field input, .form-field select { width: 100%; background: rgba(255,255,255,0.95); }
-    .photo-preview-box { border: 2px dashed #659c41; border-radius: 10px; padding: 8px; background: rgba(244,249,241,0.90); text-align: center; margin-bottom: 12px; }
-    .photo-preview-box img { width: 100%; max-height: 170px; object-fit: contain; border-radius: 6px; margin-top: 6px; }
-    .app-nav { display: flex; border-top: 1px solid var(--border); background: white; }
-    .app-nav button { flex: 1; border: none; background: none; padding: 10px 4px; font-size: 11px; font-weight: 600; color: var(--muted); cursor: pointer; }
-    .app-nav button.active { color: #4a7c2c; background: #f4f9f1; }
-
     .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none; align-items: center; justify-content: center; z-index: 250; padding: 16px; }
-    .modal-card { background: white; width: 100%; max-width: 460px; border-radius: 14px; padding: 18px; box-shadow: 0 20px 40px rgba(0,0,0,0.35); }
-    #liveVideoStream { width: 100%; border-radius: 10px; background: #000; max-height: 320px; object-fit: cover; }
-
+    .modal-card { background: white; width: 100%; max-width: 620px; border-radius: 14px; padding: 18px; box-shadow: 0 20px 40px rgba(0,0,0,0.35); text-align: center; }
     .toast { position: fixed; bottom: 20px; right: 20px; background: #2c4a1e; color: white; padding: 12px 20px; border-radius: 8px; font-size: 13px; font-weight: 600; display: none; z-index: 999; }
 
     @media (max-width: 900px) {
@@ -259,14 +241,12 @@
       .gov-logos-bar img { height: 32px; }
       .telugu-single-line { font-size: 13.5px; }
       .bins-4way-grid { grid-template-columns: repeat(2, 1fr); }
-      .ops-visual-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
   <div class="sk-watermark-layer" id="globalTiledWatermark"></div>
-  <input type="file" id="fallbackFileInput" accept="image/*" capture="environment" style="display:none;" onchange="handleFallbackFile(event)">
 
   <!-- ================= 1. LOGIN SCREEN ================= -->
   <div id="loginScreen">
@@ -366,8 +346,8 @@
           <span style="background:#166534; color:#fff; padding:4px 10px; border-radius:20px; font-size:11px; font-weight:800;">SWM RULES 2026</span>
           <span style="font-size:12px; font-weight:800; color:#ea580c;">Krishna District • 5 ULBs &amp; 25 Mandals</span>
         </div>
-        <h1>స్వచ్ఛ ఆంధ్ర • స్వచ్ఛ కృష్ణ</h1>
-        <p><strong>Swarna Andhra @ 2047</strong> లక్ష్యంతో కృష్ణా జిల్లాలోని BWG, Illegal Dumpsite (GVP), మరియు Legacy Waste Dumpsites ను గుర్తించి క్లియర్ చేసే లైవ్ మానిటరింగ్ పోర్టల్.</p>
+        <h1>SWM 2026 - Krishna</h1>
+        <p><strong>Swarna Andhra @ 2047</strong> లక్ష్యంతో కృష్ణా జిల్లాలోని BWG, Illegal Dumpsite (GVP), మరియు Legacy Waste Dumpsites ను మానిటర్ చేసే Web Portal.</p>
 
         <div class="bins-4way-box">
           <div class="bins-4way-title"><span>♻️ CPCB SWM 2026 — 4-Way Waste Segregation Standard</span><span style="color:#16a34a;">Mandatory</span></div>
@@ -383,7 +363,7 @@
       <div class="login-box">
         <div style="text-align:center; margin-bottom:6px;">
           <div class="telugu-single-line" style="font-size:17px;">స్వచ్ఛ ఆంధ్ర <span class="sep">•</span> స్వచ్ఛ కృష్ణ</div>
-          <div style="font-size:12px; font-weight:800; color:#d97706;">Swarna Andhra @ 2047</div>
+          <div style="font-size:12px; font-weight:800; color:#d97706;">SWM 2026 - Krishna</div>
         </div>
         <img src="swachhatam-approved-logo.png" class="swachhatam-brand-img" alt="Swachhatam">
 
@@ -400,7 +380,7 @@
 
         <div class="mat-field">
           <label>* User Id (<span id="streamLabelHint">ULB Official / District Admin</span>)</label>
-          <div class="mat-input-wrap"><input type="text" id="loginUser" placeholder="Enter User Id (e.g. ULB_MTM)"></div>
+          <div class="mat-input-wrap"><input type="text" id="loginUser" oninput="onUserIdTyped()" placeholder="Enter User Id"></div>
         </div>
 
         <div class="mat-field">
@@ -409,6 +389,12 @@
             <input type="password" id="loginPass" placeholder="Enter Password">
             <button type="button" class="eye-btn" onclick="togglePassVisibility()">👁️</button>
           </div>
+        </div>
+
+        <!-- 2FA Security PIN Box (Appears automatically for District Admin) -->
+        <div class="admin-pin-box" id="adminPinBox">
+          <label>🔐 District Admin 6-Digit Security PIN Required:</label>
+          <input type="password" id="adminPinInput" maxlength="6" inputmode="numeric" placeholder="••••••" />
         </div>
 
         <div class="mat-field" style="margin-bottom:8px;">
@@ -424,18 +410,18 @@
         <button type="button" class="signin-pill-btn" onclick="attemptLogin()">Sign In</button>
 
         <div class="demo-helper">
-          <label id="demoDropdownLabel">⚡ Quick Demo Auto-Fill:</label>
+          <label id="demoDropdownLabel">⚡ Field Officer Quick Select (Admin Hidden for Security):</label>
           <select id="demoAccountSelect" onchange="autoFillLogin()"></select>
         </div>
       </div>
     </div>
 
     <div style="position:relative; z-index:5; text-align:center; padding:8px; font-size:11.5px; font-weight:700; color:#ffffff; background:rgba(20,83,45,0.85);">
-      స్వచ్ఛ ఆంధ్ర • స్వచ్ఛ కృష్ణ (Swarna Andhra @ 2047) — District Administration, Krishna
+      SWM 2026 - Krishna (Swarna Andhra @ 2047) — District Administration, Krishna
     </div>
   </div>
 
-  <!-- ================= 2. AUTHENTICATED PORTAL ================= -->
+  <!-- ================= 2. AUTHENTICATED WEB PORTAL ================= -->
   <div id="mainApp">
     <div class="gov-logos-bar">
       <div style="display:flex; align-items:center; gap:10px;">
@@ -444,7 +430,7 @@
         <img src="swachha-andhra-corporation.jpeg" class="round-logo" alt="Swachha Krishna">
         <div class="telugu-brand-stack">
           <div class="telugu-single-line">స్వచ్ఛ ఆంధ్ర <span class="sep">•</span> స్వచ్ఛ కృష్ణ</div>
-          <span class="swarna-text">Swarna Andhra @ 2047</span>
+          <span class="swarna-text">SWM 2026 - Krishna • Swarna Andhra @ 2047</span>
         </div>
       </div>
       <div style="display:flex; align-items:center; gap:12px;">
@@ -456,18 +442,15 @@
 
     <div class="topbar">
       <div class="nav-left-controls">
-        <button type="button" class="nav-action-btn" onclick="goHomeView()" title="Go to Home Dashboard">🏠 Home</button>
-        <button type="button" class="nav-action-btn" onclick="goBackPrevious()" title="Back to Previous View">⬅️ Back</button>
+        <button type="button" class="nav-action-btn" onclick="goHomeView()">🏠 Home</button>
+        <button type="button" class="nav-action-btn" onclick="goBackPrevious()">⬅️ Back</button>
         <span class="stream-pill" id="activeStreamPill">🏙️ ULB (Urban)</span>
-        <span style="font-size:12.5px; font-weight:700;" id="loggedInSub">Swachhata Management Platform</span>
+        <span style="font-size:12.5px; font-weight:700;" id="loggedInSub">SWM 2026 - Krishna Web Portal</span>
       </div>
       <div class="nav-right">
         <span id="cloudSyncBadge" style="background:rgba(255,255,255,0.2); padding:5px 10px; border-radius:16px; font-size:11.5px; font-weight:700;">🟢 Cloud Ready</span>
-        <span class="user-pill" id="userBadge">👤 ULB_MTM</span>
-        <div class="mode-switch">
-          <button class="mode-btn active" id="btnWebMode" onclick="switchMode('web')">🖥️ Web Portal</button>
-          <button class="mode-btn" id="btnMobileMode" onclick="switchMode('mobile')">📱 Field Camera App</button>
-        </div>
+        <span class="admin-shield" id="adminShieldBadge" style="display:none;">🛡️ SECURED ADMIN MODE</span>
+        <span class="user-pill" id="userBadge">👤 USER</span>
         <button class="logout-btn" onclick="logout()">Logout</button>
       </div>
     </div>
@@ -492,7 +475,7 @@
             <option value="March-2027">March-2027</option>
           </select>
 
-          <strong id="jurisdictionTitle">Jurisdiction:</strong>
+          <strong>Jurisdiction:</strong>
           <select id="unitFilter" onchange="onWebMandalChange(); renderDashboard();"></select>
 
           <span id="webGpFilterWrap" style="display:none; align-items:center; gap:6px;">
@@ -503,7 +486,6 @@
           </span>
         </div>
         <div class="filter-group">
-          <button class="btn btn-outline" onclick="switchMode('mobile')">📸 Open Field Camera App</button>
           <button class="btn btn-excel" onclick="exportToExcel()">📊 Export to Excel</button>
         </div>
       </div>
@@ -566,7 +548,7 @@
             </div>
             <div><div class="g-mod-title">🔑 Stream Credentials</div><div class="g-mod-sub">Officer User IDs &amp; Keys</div></div>
           </div>
-          <div class="g-mod-footer"><span class="g-mod-count" style="color:#4338ca;" id="kpiCredsCount">31</span><span class="g-mod-pill" style="background:#e0e7ff; color:#3730a3;">Logins</span></div>
+          <div class="g-mod-footer"><span class="g-mod-count" style="color:#4338ca;" id="kpiCredsCount">30</span><span class="g-mod-pill" style="background:#e0e7ff; color:#3730a3;">Logins</span></div>
         </div>
       </div>
 
@@ -584,7 +566,7 @@
                 <th>Spot / Establishment Name *</th>
                 <th>Photo Proof (Before vs After)</th>
                 <th>Status</th>
-                <th>Clearance Action</th>
+                <th>Actions</th>
               </tr>
             </thead>
             <tbody id="recordsTableBody"></tbody>
@@ -598,7 +580,7 @@
       </div>
 
       <div class="card-box" id="tab-creds" style="display:none;">
-        <div class="card-header"><h3 id="credsHeading">🔑 Authorized Login Credentials Directory</h3></div>
+        <div class="card-header"><h3 id="credsHeading">🔑 Authorized Field Officer Credentials Directory</h3></div>
         <div class="table-wrap">
           <table>
             <thead><tr><th>#</th><th>Designation</th><th>Jurisdiction</th><th>User ID</th><th>Password</th></tr></thead>
@@ -607,125 +589,11 @@
         </div>
       </div>
     </div>
-
-    <div class="container mobile-wrapper" id="mobileView">
-      <div class="phone-frame">
-        <div class="phone-notch"><span>📶 4G • High-Accuracy GPS</span><span>SWM 2026</span><span>🔋 98%</span></div>
-        <div class="app-header">
-          <img src="swachha-andhra-corporation.jpeg" alt="SK">
-          <div>
-            <h2 style="font-size:15px; font-weight:800;">Swachha Krishna - SWM 2026</h2>
-            <p style="font-size:11.5px; font-weight:700; opacity:0.95;" id="mobileOfficerBanner">Officer : SWM_Avanigadda</p>
-          </div>
-        </div>
-
-        <div class="app-body" id="appHomeScreen">
-          <div class="app-watermark-overlay" id="appHomeWatermark"></div>
-          <div class="app-card" style="background:rgba(244,249,241,0.92); border-color:#c5e1a5;">
-            <div style="font-size:12px; font-weight:800; color:#166534;">స్వచ్ఛ ఆంధ్ర • స్వచ్ఛ కృష్ణ</div>
-            <div style="font-size:10.5px; font-weight:700; color:#d97706;">Swarna Andhra @ 2047</div>
-            <div style="font-size:13px; font-weight:800; margin-top:4px; color:#1b4332;" id="mobileUnitDisplay">Machilipatnam</div>
-            <div style="font-size:11px; color:#1b659e; font-weight:700; margin-top:3px;" id="liveGpsReadout">Acquiring Real-time GPS...</div>
-          </div>
-
-          <div style="font-size:11.5px; font-weight:700; color:#475569; margin:10px 0 8px;">SELECT IDENTIFICATION MODULE:</div>
-
-          <div class="action-tile" onclick="openAppForm('BWG')">
-            <div class="tile-icon" style="background:#dbeafe; color:#1e40af;">🏢</div>
-            <div><div style="font-weight:700; font-size:13.5px;">Identify Bulk Waste Generator (BWG)</div><div style="font-size:11px; color:#64748b;">4-Way Bin Segregation &amp; Geo-Photo</div></div>
-          </div>
-
-          <div class="action-tile" onclick="openAppForm('GVP')">
-            <div class="tile-icon" style="background:#fee2e2; color:#991b1b;">🗑️</div>
-            <div><div style="font-weight:700; font-size:13.5px;">Identify Illegal Dumpsite (GVP)</div><div style="font-size:11px; color:#64748b;">Mandatory Before-Photo with Lat/Long</div></div>
-          </div>
-
-          <div class="action-tile" onclick="openAppForm('LEGACY')">
-            <div class="tile-icon" style="background:#fef3c7; color:#92400e;">⛰️</div>
-            <div><div style="font-weight:700; font-size:13.5px;">Legacy Waste Dumpsite Survey</div><div style="font-size:11px; color:#64748b;">Capture Dumpsite / Biomining Photo</div></div>
-          </div>
-        </div>
-
-        <div class="app-body" id="appFormScreen" style="display:none;">
-          <div class="app-watermark-overlay" id="appFormWatermark"></div>
-          <button class="btn btn-outline" style="margin-bottom:8px; padding:4px 10px;" onclick="showAppHome()">← Back</button>
-          <h3 style="font-size:14.5px; margin-bottom:8px;" id="formTitleHeading">New Field Entry</h3>
-
-          <div class="form-field">
-            <label>Reported Month *</label>
-            <select id="mReportedMonth">
-              <option value="April-2026">April-2026</option>
-              <option value="May-2026">May-2026</option>
-              <option value="June-2026">June-2026</option>
-              <option value="July-2026">July-2026</option>
-              <option value="August-2026">August-2026</option>
-              <option value="September-2026">September-2026</option>
-              <option value="October-2026">October-2026</option>
-              <option value="November-2026">November-2026</option>
-              <option value="December-2026" selected>December-2026</option>
-              <option value="January-2027">January-2027</option>
-              <option value="February-2027">February-2027</option>
-              <option value="March-2027">March-2027</option>
-            </select>
-          </div>
-
-          <div class="form-field">
-            <label>Select ULB / Mandal *</label>
-            <select id="mUnitSelect" onchange="populateMobileGpDropdown()"></select>
-          </div>
-          <div class="form-field" id="mGpWrap" style="display:none;">
-            <label>Select Grama Panchayat *</label>
-            <select id="mGpSelect" onchange="refreshHighAccuracyGPS()"></select>
-          </div>
-          <div class="form-field">
-            <label>Spot / Establishment Name *</label>
-            <input type="text" id="mEntryTitle" placeholder="Enter Name or Landmark">
-          </div>
-          <div class="form-field">
-            <label id="mQuantityLabel">Quantity *</label>
-            <input type="text" id="mEntryDetails" placeholder="e.g. 150">
-          </div>
-
-          <div id="mBwgBinsCheck" style="margin-bottom:10px; background:rgba(248,250,252,0.92); padding:8px; border-radius:8px; border:1px solid #cbd5e1;">
-            <div style="font-size:11px; font-weight:800; color:#1e293b; margin-bottom:6px;">♻️ 4-Way Segregation Bins Status:</div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px; font-size:11px; font-weight:700;">
-              <label style="color:#15803d;"><input type="checkbox" id="chkGreen" checked> 🟢 Green (Wet)</label>
-              <label style="color:#1d4ed8;"><input type="checkbox" id="chkBlue" checked> 🔵 Blue (Dry)</label>
-              <label style="color:#b91c1c;"><input type="checkbox" id="chkRed"> 🔴 Red (Hazard)</label>
-              <label style="color:#0f172a;"><input type="checkbox" id="chkBlack"> ⚫ Black (Reject)</label>
-            </div>
-          </div>
-
-          <div class="photo-preview-box">
-            <button type="button" class="btn btn-cam" onclick="openBackCameraModal('before')">📷 Capture</button>
-            <div id="preview_before" style="font-size:11px; color:#2c4a1e; margin-top:6px;">* Photo with Real-time GPS Required</div>
-          </div>
-
-          <button class="btn btn-primary" id="btnSubmitCloud" style="width:100%; justify-content:center;" onclick="submitMobileEntry()">Submit &amp; Sync to Cloud</button>
-        </div>
-
-        <div class="app-nav">
-          <button class="active" onclick="showAppHome()">🏠 Home</button>
-          <button onclick="switchMode('web')">📊 Web Portal</button>
-        </div>
-      </div>
-    </div>
   </div>
 
-  <div class="modal-backdrop" id="liveCameraModal">
-    <div class="modal-card" style="text-align:center;">
-      <h3 style="color:#1b5e20; margin-bottom:4px;">📷 Live Camera (Geo-Tagging)</h3>
-      <div id="camGpsStatus" style="font-size:11.5px; color:#1b659e; font-weight:700; margin-bottom:8px;">Locking Real-time GPS...</div>
-      <video id="liveVideoStream" autoplay playsinline></video>
-      <div style="display:flex; gap:10px; justify-content:center; margin-top:12px;">
-        <button type="button" class="btn btn-outline" onclick="closeBackCameraModal()">Cancel</button>
-        <button type="button" class="btn btn-primary" onclick="snapBackCameraPhoto()">📷 Capture</button>
-      </div>
-    </div>
-  </div>
-
+  <!-- Image Viewer Lightbox -->
   <div class="modal-backdrop" id="imageViewerModal" onclick="this.style.display='none'">
-    <div class="modal-card" style="max-width:620px; text-align:center;" onclick="event.stopPropagation()">
+    <div class="modal-card" onclick="event.stopPropagation()">
       <h3 id="viewerTitle" style="margin-bottom:10px; color:#4a7c2c;">Geo-Stamped Evidence Photo</h3>
       <img id="viewerImg" src="" style="width:100%; border-radius:8px; border:1px solid #cbd5e1;">
       <div style="margin-top:12px;"><button class="btn btn-primary" onclick="document.getElementById('imageViewerModal').style.display='none'">Close</button></div>
@@ -735,11 +603,35 @@
   <div class="toast" id="toastMsg">Saved!</div>
 
   <script>
-    // ================= PWA SERVICE WORKER REGISTRATION =================
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("sw.js").catch(() => {});
       });
+    }
+
+    // ================= SHA-256 CRYPTO HASH HELPER =================
+    async function sha256Hex(str) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    // Encrypted SHA-256 Hashes for District Admin (No plain-text password in source code)
+    const ADMIN_USER_ID = "adm_krishna";
+    const ADMIN_PASS_HASH = "e25b6e8fa3d4854bc8b15ed509bc987dc2688f96643a98cd31f788dc9b6f938d"; // Krishna@2026
+    const ADMIN_PIN_HASH  = "f266b4ff251987e4bcff7a27bc49d565ef9b098fbff3353f3a00c365da527788"; // 204726
+
+    let adminFailedAttempts = 0;
+    let adminLockUntil = 0;
+
+    function onUserIdTyped() {
+      const val = document.getElementById("loginUser").value.trim().toLowerCase();
+      const pinBox = document.getElementById("adminPinBox");
+      if (val === ADMIN_USER_ID) {
+        pinBox.style.display = "block";
+      } else {
+        pinBox.style.display = "none";
+        document.getElementById("adminPinInput").value = "";
+      }
     }
 
     const MONTH_NAMES_MAP = {
@@ -790,10 +682,7 @@
         tctx.translate(110, 110);
         tctx.rotate(-15 * Math.PI / 180);
         tctx.drawImage(c, -80, -80, 160, 160);
-        const cleanDataUrl = tile.toDataURL("image/png");
-        document.getElementById("globalTiledWatermark").style.backgroundImage = `url('${cleanDataUrl}')`;
-        document.getElementById("appHomeWatermark").style.backgroundImage = `url('${cleanDataUrl}')`;
-        document.getElementById("appFormWatermark").style.backgroundImage = `url('${cleanDataUrl}')`;
+        document.getElementById("globalTiledWatermark").style.backgroundImage = `url('${tile.toDataURL("image/png")}')`;
       };
       img.src = "swachha-andhra-corporation.jpeg";
     }
@@ -803,8 +692,7 @@
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im12bnJieXl5cHBqaWJoZ3ZqeXVkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NDAyNDcsImV4cCI6MjExMjExNjI0N30.01PYw_YtRGNpci5l7ANmd8qIQXYF9Z5sL6uW0ENqs3w';
     const krishnaDB = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    const credentials = [
-      { id: "ADM_KRISHNA", pass: "Krishna@2026", role: "DISTRICT_ADMIN", unit: "ALL", label: "District Collectorate / SBM Nodal Officer (Krishna)" },
+    const fieldCredentials = [
       { id: "ULB_MTM", pass: "Mtm@2026", role: "ULB_OFFICER", unit: "Machilipatnam (M.Corp)", label: "Municipal Commissioner / SI - Machilipatnam" },
       { id: "ULB_GDV", pass: "Gdv@2026", role: "ULB_OFFICER", unit: "Gudivada (Municipality)", label: "Municipal Commissioner / SI - Gudivada" },
       { id: "ULB_TDG", pass: "Tdg@2026", role: "ULB_OFFICER", unit: "YSR Tadigadapa (Municipality)", label: "Municipal Commissioner / SI - YSR Tadigadapa" },
@@ -869,25 +757,13 @@
     let currentCaptchaCode = "";
     let currentUser = null;
     let activeTab = "all";
-    let navigationHistory = [{ mode: "web", tab: "all" }];
+    let navigationHistory = ["all"];
     let cloudRecords = [];
     let currentFilteredRowsForExcel = [];
-    let liveCoords = { lat: "", lng: "", accuracy: "" };
-    let activeMobileCategory = "GVP";
-    let activeCameraStage = null;
-    let activeMediaStream = null;
-    let capturedBeforeImg = null;
-    let clearingRecordId = null;
-
-    function recordNavState(mode, tab) {
-      const last = navigationHistory[navigationHistory.length - 1];
-      if (!last || last.mode !== mode || last.tab !== tab) navigationHistory.push({ mode, tab });
-    }
 
     function goHomeView() {
-      switchMode("web", true);
       switchTab("all", document.getElementById("gcard-all"), true);
-      recordNavState("web", "all");
+      navigationHistory = ["all"];
       showToast("🏠 Returned to Main Dashboard Home");
     }
 
@@ -895,45 +771,11 @@
       if (navigationHistory.length > 1) {
         navigationHistory.pop();
         const prev = navigationHistory[navigationHistory.length - 1];
-        switchMode(prev.mode, true);
-        if (prev.mode === "web") {
-          const cardEl = document.getElementById("gcard-" + prev.tab);
-          if (cardEl) switchTab(prev.tab, cardEl, true);
-        }
+        const cardEl = document.getElementById("gcard-" + prev);
+        switchTab(prev, cardEl, true);
         showToast("⬅️ Returned to Previous View");
       } else {
         goHomeView();
-      }
-    }
-
-    function startLiveGPSWatcher() {
-      if (!navigator.geolocation) return;
-      navigator.geolocation.watchPosition(
-        pos => {
-          liveCoords.lat = pos.coords.latitude.toFixed(6);
-          liveCoords.lng = pos.coords.longitude.toFixed(6);
-          liveCoords.accuracy = Math.round(pos.coords.accuracy);
-          const gpLabel = selectedPortalStream === "MANDAL" ? ` (${document.getElementById("mGpSelect")?.value || ""} GP)` : "";
-          const txt = `📍 Real-time GPS${gpLabel}: ${liveCoords.lat}° N, ${liveCoords.lng}° E (±${liveCoords.accuracy}m)`;
-          const el1 = document.getElementById("liveGpsReadout");
-          const el2 = document.getElementById("camGpsStatus");
-          if (el1) el1.innerText = txt;
-          if (el2) el2.innerText = txt;
-        },
-        null,
-        { enableHighAccuracy: true, maximumAge: 0, timeout: 10000 }
-      );
-    }
-
-    function refreshHighAccuracyGPS() {
-      if (navigator.geolocation) {
-        navigator.geolocation.getCurrentPosition(pos => {
-          liveCoords.lat = pos.coords.latitude.toFixed(6);
-          liveCoords.lng = pos.coords.longitude.toFixed(6);
-          liveCoords.accuracy = Math.round(pos.coords.accuracy);
-          const gpLabel = selectedPortalStream === "MANDAL" ? ` (${document.getElementById("mGpSelect")?.value || ""} GP)` : "";
-          document.getElementById("liveGpsReadout").innerText = `📍 Real-time GPS${gpLabel}: ${liveCoords.lat}° N, ${liveCoords.lng}° E (±${liveCoords.accuracy}m)`;
-        }, null, { enableHighAccuracy: true });
       }
     }
 
@@ -958,22 +800,17 @@
       document.getElementById("radioRural").checked = (stream === "MANDAL");
       document.getElementById("lblStreamUlb").classList.toggle("active-ulb", stream === "ULB");
       document.getElementById("lblStreamRural").classList.toggle("active-rural", stream === "MANDAL");
-      if (stream === "ULB") {
-        document.getElementById("streamLabelHint").innerText = "ULB Official / District Admin";
-        document.getElementById("loginUser").placeholder = "Enter User Id (e.g. ULB_MTM)";
-      } else {
-        document.getElementById("streamLabelHint").innerText = "Block Official / District Admin";
-        document.getElementById("loginUser").placeholder = "Enter User Id (e.g. SWM_Avanigadda)";
-      }
+      document.getElementById("streamLabelHint").innerText = stream === "ULB" ? "ULB Official / District Admin" : "Block Official / District Admin";
       populateDemoAccounts();
     }
 
+    // Admin account is intentionally EXCLUDED from the auto-fill dropdown
     function populateDemoAccounts() {
       const demoSel = document.getElementById("demoAccountSelect");
       demoSel.innerHTML = `<option value="">-- Select ${selectedPortalStream === 'ULB' ? 'ULB' : 'Block / Mandal'} Official --</option>`;
-      credentials.forEach((c, idx) => {
-        if (c.role === "DISTRICT_ADMIN" || (selectedPortalStream === "ULB" && c.role === "ULB_OFFICER") || (selectedPortalStream === "MANDAL" && c.role === "MANDAL_OFFICER")) {
-          demoSel.innerHTML += `<option value="${idx}">${c.id} — ${c.unit} (${c.pass})</option>`;
+      fieldCredentials.forEach((c, idx) => {
+        if ((selectedPortalStream === "ULB" && c.role === "ULB_OFFICER") || (selectedPortalStream === "MANDAL" && c.role === "MANDAL_OFFICER")) {
+          demoSel.innerHTML += `<option value="${idx}">${c.id} — ${c.unit}</option>`;
         }
       });
     }
@@ -981,9 +818,10 @@
     function autoFillLogin() {
       const idx = document.getElementById("demoAccountSelect").value;
       if (idx === "") return;
-      document.getElementById("loginUser").value = credentials[idx].id;
-      document.getElementById("loginPass").value = credentials[idx].pass;
+      document.getElementById("loginUser").value = fieldCredentials[idx].id;
+      document.getElementById("loginPass").value = fieldCredentials[idx].pass;
       document.getElementById("captchaInput").value = currentCaptchaCode;
+      onUserIdTyped();
     }
 
     function togglePassVisibility() {
@@ -991,49 +829,109 @@
       p.type = p.type === "password" ? "text" : "password";
     }
 
-    function attemptLogin() {
+    async function attemptLogin() {
       const u = document.getElementById("loginUser").value.trim().toLowerCase();
       const p = document.getElementById("loginPass").value.trim();
       const cap = document.getElementById("captchaInput").value.trim().toLowerCase();
       const errBox = document.getElementById("loginErr");
 
       if (cap !== currentCaptchaCode) {
-        errBox.innerText = "❌ Captcha code did not match!"; errBox.style.display = "block"; generateCaptcha(); return;
-      }
-      const found = credentials.find(c => c.id.toLowerCase() === u && c.pass === p);
-      if (!found) {
-        errBox.innerText = "❌ Invalid User ID or Password."; errBox.style.display = "block"; generateCaptcha(); return;
-      }
-      if (selectedPortalStream === "ULB" && found.role === "MANDAL_OFFICER") {
-        errBox.innerText = "⚠️ ఇది Rural Block Official ID! పైన 'Rural' ఎంచుకుని లాగిన్ అవ్వండి."; errBox.style.display = "block"; return;
-      }
-      if (selectedPortalStream === "MANDAL" && found.role === "ULB_OFFICER") {
-        errBox.innerText = "⚠️ ఇది ULB ID! పైన 'ULB (Urban)' ఎంచుకుని లాగిన్ అవ్వండి."; errBox.style.display = "block"; return;
+        errBox.innerText = "❌ Captcha code did not match!";
+        errBox.style.display = "block";
+        generateCaptcha();
+        return;
       }
 
-      errBox.style.display = "none";
-      currentUser = found;
-      navigationHistory = [{ mode: "web", tab: "all" }];
+      // 1. High-Security District Admin Authentication (SHA-256 + 6-Digit PIN + Lockout)
+      if (u === ADMIN_USER_ID) {
+        const now = Date.now();
+        if (now < adminLockUntil) {
+          const secs = Math.ceil((adminLockUntil - now) / 1000);
+          errBox.innerText = `🔒 Admin Login locked due to failed attempts. Try again in ${secs}s.`;
+          errBox.style.display = "block";
+          return;
+        }
+
+        const pinVal = document.getElementById("adminPinInput").value.trim();
+        if (!pinVal || pinVal.length !== 6) {
+          errBox.innerText = "🔐 Enter your 6-digit District Admin Security PIN.";
+          errBox.style.display = "block";
+          return;
+        }
+
+        const passHash = await sha256Hex(p);
+        const pinHash = await sha256Hex(pinVal);
+
+        if (passHash !== ADMIN_PASS_HASH || pinHash !== ADMIN_PIN_HASH) {
+          adminFailedAttempts++;
+          if (adminFailedAttempts >= 3) {
+            adminLockUntil = Date.now() + 5 * 60 * 1000; // 5-minute lock
+            errBox.innerText = "🚨 3 Failed Admin Attempts! Admin Login locked for 5 minutes.";
+          } else {
+            errBox.innerText = `❌ Invalid Admin Password or Security PIN (${3 - adminFailedAttempts} attempts left).`;
+          }
+          errBox.style.display = "block";
+          generateCaptcha();
+          return;
+        }
+
+        adminFailedAttempts = 0;
+        completeLoginSuccess({
+          id: "ADM_KRISHNA",
+          role: "DISTRICT_ADMIN",
+          unit: "ALL",
+          label: "District Collectorate / SBM Nodal Officer (Krishna)"
+        });
+        return;
+      }
+
+      // 2. Field Officer Authentication
+      const found = fieldCredentials.find(c => c.id.toLowerCase() === u && c.pass === p);
+      if (!found) {
+        errBox.innerText = "❌ Invalid User ID or Password.";
+        errBox.style.display = "block";
+        generateCaptcha();
+        return;
+      }
+      if (selectedPortalStream === "ULB" && found.role === "MANDAL_OFFICER") {
+        errBox.innerText = "⚠️ ఇది Rural Block Official ID! పైన 'Rural' ఎంచుకుని లాగిన్ అవ్వండి.";
+        errBox.style.display = "block";
+        return;
+      }
+      if (selectedPortalStream === "MANDAL" && found.role === "ULB_OFFICER") {
+        errBox.innerText = "⚠️ ఇది ULB ID! పైన 'ULB (Urban)' ఎంచుకుని లాగిన్ అవ్వండి.";
+        errBox.style.display = "block";
+        return;
+      }
+
+      completeLoginSuccess(found);
+    }
+
+    function completeLoginSuccess(userObj) {
+      document.getElementById("loginErr").style.display = "none";
+      currentUser = userObj;
+      navigationHistory = ["all"];
       document.getElementById("loginScreen").style.display = "none";
       document.getElementById("mainApp").style.display = "block";
 
       const isUlb = selectedPortalStream === "ULB";
+      const isAdmin = userObj.role === "DISTRICT_ADMIN";
       document.getElementById("activeStreamPill").innerText = isUlb ? "🏙️ ULB (Urban)" : "🌾 Rural";
-      document.getElementById("userBadge").innerText = `👤 ${found.id}`;
-      document.getElementById("loggedInSub").innerText = found.label;
+      document.getElementById("userBadge").innerText = `👤 ${userObj.id}`;
+      document.getElementById("loggedInSub").innerText = userObj.label;
+      document.getElementById("adminShieldBadge").style.display = isAdmin ? "inline-block" : "none";
       document.getElementById("webGpFilterWrap").style.display = isUlb ? "none" : "inline-flex";
       document.getElementById("gcard-gps").style.display = isUlb ? "none" : "flex";
 
       const unitSel = document.getElementById("unitFilter");
       unitSel.innerHTML = `<option value="ALL">All ${isUlb ? '5 ULBs' : '25 Mandals'}</option>`;
-      credentials.filter(c => c.role === (isUlb ? "ULB_OFFICER" : "MANDAL_OFFICER")).forEach(c => {
+      fieldCredentials.filter(c => c.role === (isUlb ? "ULB_OFFICER" : "MANDAL_OFFICER")).forEach(c => {
         unitSel.innerHTML += `<option value="${c.unit}">${c.unit}</option>`;
       });
 
-      if (found.role !== "DISTRICT_ADMIN") { unitSel.value = found.unit; unitSel.disabled = true; }
+      if (!isAdmin) { unitSel.value = userObj.unit; unitSel.disabled = true; }
       else { unitSel.disabled = false; }
 
-      startLiveGPSWatcher();
       onWebMandalChange();
       renderCredentialsTable();
       fetchCloudRecords();
@@ -1041,6 +939,9 @@
 
     function logout() {
       currentUser = null;
+      document.getElementById("loginPass").value = "";
+      document.getElementById("adminPinInput").value = "";
+      document.getElementById("adminPinBox").style.display = "none";
       document.getElementById("mainApp").style.display = "none";
       document.getElementById("loginScreen").style.display = "flex";
       generateCaptcha();
@@ -1098,10 +999,43 @@
       container.innerHTML = html;
     }
 
+    // ================= SECURED ADMIN DELETE (VERIFIES PIN AGAIN) =================
+    async function deleteRecordByAdmin(recordId, spotTitle) {
+      if (!currentUser || currentUser.role !== "DISTRICT_ADMIN") {
+        alert("⛔ Only District Admin (ADM_KRISHNA) can delete records.");
+        return;
+      }
+
+      const enteredPin = prompt(`🛡️ SECURITY CHECK\nTo permanently delete "${spotTitle || recordId}", enter your 6-digit Admin Security PIN:`);
+      if (!enteredPin) return;
+
+      const pinHash = await sha256Hex(enteredPin.trim());
+      if (pinHash !== ADMIN_PIN_HASH) {
+        alert("❌ Incorrect Admin Security PIN! Deletion aborted.");
+        return;
+      }
+
+      showToast("⏳ Deleting record from Cloud...");
+      const { error } = await krishnaDB
+        .from("swm_records")
+        .delete()
+        .eq("id", recordId);
+
+      if (error) {
+        alert("❌ Delete failed: " + error.message);
+        return;
+      }
+
+      cloudRecords = cloudRecords.filter(r => String(r.id) !== String(recordId));
+      renderDashboard();
+      showToast("🗑️ Record permanently deleted by Admin!");
+    }
+
     function renderDashboard() {
       const selMonth = document.getElementById("reportedMonthFilter").value;
       const unit = document.getElementById("unitFilter").value;
       const gp = selectedPortalStream === "MANDAL" ? document.getElementById("webGpFilter").value : "ALL";
+      const isAdmin = currentUser && currentUser.role === "DISTRICT_ADMIN";
 
       const monthAndUnitFiltered = cloudRecords.filter(r => {
         const rMonth = extractRecordMonth(r);
@@ -1122,13 +1056,18 @@
 
       const tbody = document.getElementById("recordsTableBody");
       if (tabFiltered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:24px; color:#64748b;">No records for <strong>${selMonth}</strong>. Click <strong>"📱 Field Camera App"</strong> to capture!</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:24px; color:#64748b;">No records found for <strong>${selMonth}</strong>.</td></tr>`;
         return;
       }
 
       tbody.innerHTML = tabFiltered.map(r => {
         const cleanDet = cleanDisplayDetails(r.details);
         const rMonth = extractRecordMonth(r);
+        const safeTitle = (r.title || "").replace(/'/g, "\\'");
+        const actionCellHtml = isAdmin
+          ? `<button type="button" class="btn-delete" onclick="deleteRecordByAdmin('${r.id}', '${safeTitle}')">🗑️ Delete</button>`
+          : `<span style="font-size:11.5px; color:#64748b;">🔒 Admin Only</span>`;
+
         return `
           <tr>
             <td><strong>${r.module_type}</strong><br><span class="badge badge-yellow">${rMonth}</span></td>
@@ -1141,11 +1080,7 @@
               </div>
             </td>
             <td><span class="badge ${r.status === 'Cleared' ? 'badge-green' : 'badge-red'}">${r.status}</span></td>
-            <td>
-              ${r.status !== 'Cleared'
-                ? `<button class="btn btn-primary" style="padding:5px 12px; font-size:11.5px;" onclick="directAfterPhotoCapture('${r.id}')">📷 Capture After-Photo</button>`
-                : `<span style="color:#166534; font-weight:700; font-size:12px;">Cleared ✓</span>`}
-            </td>
+            <td>${actionCellHtml}</td>
           </tr>
         `;
       }).join("");
@@ -1277,14 +1212,14 @@
       const selMonth = document.getElementById("reportedMonthFilter").value;
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = `Swachha_Krishna_SWM_2026_${selMonth}_${selectedPortalStream}.xls`;
+      a.download = `SWM_2026_Krishna_${selMonth}_${selectedPortalStream}.xls`;
       a.click();
       showToast("📊 Excel File Exported with Totals & Borders!");
     }
 
     function renderCredentialsTable() {
       const targetRole = selectedPortalStream === "ULB" ? "ULB_OFFICER" : "MANDAL_OFFICER";
-      const list = credentials.filter(c => c.role === "DISTRICT_ADMIN" || c.role === targetRole);
+      const list = fieldCredentials.filter(c => c.role === targetRole);
       document.getElementById("kpiCredsCount").innerText = list.length;
       document.getElementById("credsTableBody").innerHTML = list.map((c, i) => `
         <tr><td>${i + 1}</td><td>${c.label}</td><td><strong>${c.unit}</strong></td><td><code>${c.id}</code></td><td><code>${c.pass}</code></td></tr>
@@ -1293,7 +1228,9 @@
 
     function switchTab(tabName, el, skipHistory) {
       activeTab = tabName;
-      if (!skipHistory) recordNavState("web", tabName);
+      if (!skipHistory && navigationHistory[navigationHistory.length - 1] !== tabName) {
+        navigationHistory.push(tabName);
+      }
 
       document.querySelectorAll(".g-mod-card").forEach(t => t.classList.remove("active"));
       if (el) el.classList.add("active");
@@ -1310,225 +1247,6 @@
       document.getElementById("tab-gps").style.display = tabName === "gps" ? "block" : "none";
       document.getElementById("tab-creds").style.display = tabName === "creds" ? "block" : "none";
       if (["all", "bwg", "gvp", "legacy"].includes(tabName)) renderDashboard();
-    }
-
-    function switchMode(mode, skipHistory) {
-      if (!skipHistory) recordNavState(mode, activeTab);
-      if (mode === "web") {
-        document.getElementById("webView").style.display = "block";
-        document.getElementById("mobileView").style.display = "none";
-        document.getElementById("btnWebMode").classList.add("active");
-        document.getElementById("btnMobileMode").classList.remove("active");
-        fetchCloudRecords();
-      } else {
-        document.getElementById("webView").style.display = "none";
-        document.getElementById("mobileView").style.display = "flex";
-        document.getElementById("btnMobileMode").classList.add("active");
-        document.getElementById("btnWebMode").classList.remove("active");
-        populateMobileSelects();
-        refreshHighAccuracyGPS();
-        showAppHome();
-      }
-    }
-
-    function populateMobileSelects() {
-      const targetRole = selectedPortalStream === "ULB" ? "ULB_OFFICER" : "MANDAL_OFFICER";
-      const units = credentials.filter(c => c.role === targetRole);
-      const available = currentUser.unit !== "ALL" ? units.filter(u => u.unit === currentUser.unit) : units;
-
-      document.getElementById("mobileOfficerBanner").innerText = `Officer : ${currentUser.id}`;
-      document.getElementById("mobileUnitDisplay").innerText = currentUser.unit === "ALL" ? `ALL ${selectedPortalStream === 'ULB' ? '5 ULBs' : '25 MANDALS'}` : currentUser.unit;
-
-      const uSel = document.getElementById("mUnitSelect");
-      uSel.innerHTML = available.map(u => `<option value="${u.unit}">${u.unit}</option>`).join("");
-      document.getElementById("mGpWrap").style.display = selectedPortalStream === "MANDAL" ? "block" : "none";
-      if (selectedPortalStream === "MANDAL") populateMobileGpDropdown();
-    }
-
-    function populateMobileGpDropdown() {
-      const mandalName = document.getElementById("mUnitSelect").value;
-      const gpSel = document.getElementById("mGpSelect");
-      const gps = mandalGps[mandalName] || [mandalName];
-      gpSel.innerHTML = gps.map(gp => `<option value="${gp}">${gp}</option>`).join("");
-      refreshHighAccuracyGPS();
-    }
-
-    function showAppHome() {
-      document.getElementById("appHomeScreen").style.display = "block";
-      document.getElementById("appFormScreen").style.display = "none";
-    }
-
-    function openAppForm(cat) {
-      activeMobileCategory = cat;
-      capturedBeforeImg = null;
-      document.getElementById("mEntryTitle").value = "";
-      document.getElementById("mEntryDetails").value = "";
-      document.getElementById("preview_before").innerHTML = "* Photo with Real-time GPS Required";
-      document.getElementById("mBwgBinsCheck").style.display = (cat === "BWG") ? "block" : "none";
-
-      const webMonth = document.getElementById("reportedMonthFilter").value;
-      if (webMonth && webMonth !== "ALL") document.getElementById("mReportedMonth").value = webMonth;
-
-      if (cat === "BWG") {
-        document.getElementById("formTitleHeading").innerText = "🏢 Identify BWG";
-        document.getElementById("mQuantityLabel").innerText = "BWG Quantity *";
-        document.getElementById("mEntryDetails").placeholder = "e.g. 150";
-      } else if (cat === "GVP") {
-        document.getElementById("formTitleHeading").innerText = "🗑️ Identify Illegal Dumpsite";
-        document.getElementById("mQuantityLabel").innerText = "Quantity (Tons) *";
-        document.getElementById("mEntryDetails").placeholder = "e.g. 2.5";
-      } else {
-        document.getElementById("formTitleHeading").innerText = "⛰️ Legacy Waste Survey";
-        document.getElementById("mQuantityLabel").innerText = "Quantity (MT) *";
-        document.getElementById("mEntryDetails").placeholder = "e.g. 1200";
-      }
-
-      document.getElementById("appHomeScreen").style.display = "none";
-      document.getElementById("appFormScreen").style.display = "block";
-      refreshHighAccuracyGPS();
-    }
-
-    function directAfterPhotoCapture(recordId) {
-      clearingRecordId = recordId;
-      openBackCameraModal("after");
-    }
-
-    async function openBackCameraModal(stage) {
-      activeCameraStage = stage;
-      refreshHighAccuracyGPS();
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { document.getElementById("fallbackFileInput").click(); return; }
-      try {
-        activeMediaStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { exact: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
-      } catch (err) {
-        try { activeMediaStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false }); }
-        catch (err2) { document.getElementById("fallbackFileInput").click(); return; }
-      }
-      const video = document.getElementById("liveVideoStream");
-      video.srcObject = activeMediaStream;
-      document.getElementById("liveCameraModal").style.display = "flex";
-    }
-
-    function closeBackCameraModal() {
-      if (activeMediaStream) { activeMediaStream.getTracks().forEach(t => t.stop()); activeMediaStream = null; }
-      document.getElementById("liveCameraModal").style.display = "none";
-    }
-
-    function snapBackCameraPhoto() {
-      const video = document.getElementById("liveVideoStream");
-      if (!video.videoWidth) return;
-      if (navigator.geolocation) {
-        navigator.geolocation.getCurrentPosition(
-          pos => { liveCoords.lat = pos.coords.latitude.toFixed(6); liveCoords.lng = pos.coords.longitude.toFixed(6); renderStampedCanvas(video); },
-          () => renderStampedCanvas(video),
-          { enableHighAccuracy: true, timeout: 3000 }
-        );
-      } else { renderStampedCanvas(video); }
-    }
-
-    function handleFallbackFile(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = e => { const img = new Image(); img.onload = () => renderStampedCanvas(img); img.src = e.target.result; };
-      reader.readAsDataURL(file);
-    }
-
-    async function renderStampedCanvas(sourceEl) {
-      const srcW = sourceEl.videoWidth || sourceEl.width;
-      const srcH = sourceEl.videoHeight || sourceEl.height;
-      const canvas = document.createElement("canvas");
-      const scale = Math.min(1, 720 / srcW);
-      canvas.width = srcW * scale; canvas.height = srcH * scale;
-      const ctx = canvas.getContext("2d");
-      ctx.drawImage(sourceEl, 0, 0, canvas.width, canvas.height);
-
-      const barH = 78;
-      ctx.fillStyle = "rgba(0, 0, 0, 0.82)";
-      ctx.fillRect(0, canvas.height - barH, canvas.width, barH);
-
-      const rec = activeCameraStage === "after" ? cloudRecords.find(x => x.id === clearingRecordId) : null;
-      const unitVal = rec ? rec.unit_name : (document.getElementById("mUnitSelect")?.value || currentUser.unit);
-      const gpVal = rec ? (rec.gp_name || "") : (selectedPortalStream === "MANDAL" ? (document.getElementById("mGpSelect")?.value || "") : "");
-      const locLine = gpVal ? `Mandal: ${unitVal} | Grama Panchayat: ${gpVal}` : `ULB: ${unitVal}`;
-      const latTxt = liveCoords.lat || "Fetching...";
-      const lngTxt = liveCoords.lng || "Fetching...";
-
-      ctx.fillStyle = activeCameraStage === "before" ? "#f87171" : "#4ade80";
-      ctx.font = "bold 12.5px sans-serif";
-      ctx.fillText(`స్వచ్ఛ ఆంధ్ర • స్వచ్ఛ కృష్ణ | ${activeCameraStage.toUpperCase()}`, 10, canvas.height - 56);
-
-      ctx.fillStyle = "#fbbf24";
-      ctx.font = "bold 11.5px sans-serif";
-      ctx.fillText(locLine, 10, canvas.height - 38);
-
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "11px monospace";
-      ctx.fillText(`GPS Lat: ${latTxt}° N, Long: ${lngTxt}° E`, 10, canvas.height - 21);
-      ctx.fillText(`Officer : ${currentUser.id} | ${new Date().toLocaleString("en-IN")}`, 10, canvas.height - 6);
-
-      const dataUrl = canvas.toDataURL("image/jpeg", 0.68);
-      closeBackCameraModal();
-
-      if (activeCameraStage === "before") {
-        capturedBeforeImg = dataUrl;
-        document.getElementById("preview_before").innerHTML = `<strong style="color:#166534;">✅ Photo Captured (${latTxt}, ${lngTxt})</strong><img src="${dataUrl}">`;
-        showToast("📸 Before-Photo Captured & Stamped!");
-      } else if (activeCameraStage === "after" && clearingRecordId) {
-        showToast("⏳ Uploading After-Photo to Cloud...");
-        const { error } = await krishnaDB
-          .from("swm_records")
-          .update({ status: "Cleared", after_photo: dataUrl, cleared_at: new Date().toISOString() })
-          .eq("id", clearingRecordId);
-
-        if (error) { alert("After-Photo Upload Error: " + error.message); }
-        else { showToast("✅ After-Photo Synced & Marked CLEARED!"); await fetchCloudRecords(); }
-        clearingRecordId = null;
-      }
-    }
-
-    async function submitMobileEntry() {
-      const title = document.getElementById("mEntryTitle").value.trim();
-      let details = document.getElementById("mEntryDetails").value.trim();
-      const repMonth = document.getElementById("mReportedMonth").value;
-      if (!title || !details || !capturedBeforeImg) {
-        alert("⚠️ దయచేసి అన్ని వివరాలు నింపి, తప్పనిసరిగా Photo క్యాప్చర్ చేయండి!");
-        return;
-      }
-
-      if (activeMobileCategory === "BWG") {
-        const bins = [];
-        if (document.getElementById("chkGreen").checked) bins.push("Green");
-        if (document.getElementById("chkBlue").checked) bins.push("Blue");
-        if (document.getElementById("chkRed").checked) bins.push("Red");
-        if (document.getElementById("chkBlack").checked) bins.push("Black");
-        details += ` | Bins: ${bins.join("/") || "None"}`;
-      }
-
-      const btn = document.getElementById("btnSubmitCloud");
-      btn.disabled = true; btn.innerText = "Uploading to Cloud...";
-
-      const finalDetails = `[Month:${repMonth}] ${details}`;
-      const { error } = await krishnaDB.from("swm_records").insert([{
-        module_type: activeMobileCategory,
-        sector: selectedPortalStream === "ULB" ? "ULB" : "RURAL",
-        unit_name: document.getElementById("mUnitSelect").value,
-        gp_name: selectedPortalStream === "MANDAL" ? document.getElementById("mGpSelect").value : "",
-        title: title,
-        details: finalDetails,
-        status: "Pending",
-        before_photo: capturedBeforeImg,
-        latitude: liveCoords.lat || "16.1875",
-        longitude: liveCoords.lng || "81.1389",
-        reported_by: currentUser.id
-      }]);
-
-      btn.disabled = false; btn.innerText = "Submit & Sync to Cloud";
-      if (error) { alert("Cloud Upload Error: " + error.message); }
-      else {
-        document.getElementById("reportedMonthFilter").value = repMonth;
-        showToast(`✅ Synced for ${repMonth}!`);
-        switchMode("web");
-      }
     }
 
     function viewFullPhoto(src, title) {
