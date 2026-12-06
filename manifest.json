@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Swachha Krishna - SWM 2026",
-  "short_name": "Swachha Krishna",
-  "description": "Swachha Andhra • Swachha Krishna (Swarna Andhra @ 2047) - SWM 2026 Field & Command App",
+  "name": "SWM 2026 - Krishna",
+  "short_name": "SWM 2026 - Krishna",
+  "description": "SWM 2026 - Krishna Field & Geo-Capture App",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#ffffff",
