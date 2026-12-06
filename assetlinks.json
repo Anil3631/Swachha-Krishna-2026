@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "dev.workers.ch_anil6626.swm_2026.twa",
+      "sha256_cert_fingerprints": [
+        "76:E0:2F:4B:1F:B8:5C:DD:B0:26:9B:2E:01:17:8D:4F:6F:81:8C:F8:5A:47:19:EB:60:FC:99:8F:F3:D4:32:34"
+      ]
+    }
+  }
+]
